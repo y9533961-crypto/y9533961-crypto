@@ -2,446 +2,2609 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kisso – піца в Коломиї | доставка +380660209675</title>
-  <meta name="description" content="Піца, страви, десерти. Коломия, вул. Івана Миколайчука. Доставка та столики 1-30.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍕</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+  <title>Новорічний клікер 3.0 – Покращена адаптивність та графіка</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <style>
-    :root{--peach:#FF7F50;--white:#fff;--radius:18px;--font:'Inter',sans-serif;}
-    *{margin:0;padding:0;box-sizing:border-box;font-family:var(--font)}
-    html{scroll-behavior:smooth}
-    body{background:var(--peach);color:#fff}
+    /* Основний стиль залишається без змін */
+    #score, .price, .gift-popup, .gift-title, .gift-chance, .ach-popup,
+    #bossHPtext, #hpBarText, #bonusTimer, .upgrade, .tree-green, .update-item,
+    .ach-title, .ach-desc, .modal, .top-btn, #mainButton, #bossMenu button,
+    .bomb, .garland-led {
+      font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    }
 
-    /* плаваючі іконки */
-    .floating-icons{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-    .floating-icons i{position:absolute;bottom:-40px;font-size:1.5rem;opacity:.12;animation:float 20s linear infinite}
-    @keyframes float{to{transform:translateY(-120vh) rotate(360deg)}}
-
-    /* кнопка-оцінка */
-    .rate-block{text-align:center;margin:2rem 0}
-    .rate-block .btn{display:inline-flex;align-items:center;gap:.5rem;font-size:1.1rem}
-    .star-rating{font-size:1.5rem;color:#fff;margin-top:.5rem}
-    .star-rating i{cursor:pointer;transition:.2s}
-    .star-rating i.active,.star-rating i:hover{color:#ffd700}
-
-    header{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:rgba(255,255,255,.15);backdrop-filter:blur(8px)}
-    .logo{font-size:1.5rem;font-weight:700;color:#fff}
-    .burger{width:30px;height:24px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
-    .burger span{width:100%;height:3px;background:#fff;border-radius:3px;transition:.3s}
-    nav{position:absolute;top:100%;left:0;right:0;background:rgba(255,255,255,.1);max-height:0;overflow:hidden;transition:max-height .4s ease;opacity:0;display:flex;flex-direction:column;padding:0 1rem}
-    nav.open{max-height:200px;opacity:1;padding:.5rem 1rem}
-    nav a{color:#fff;padding:.5rem 0;text-decoration:none;font-weight:600;transition:.3s}
-    nav a:hover{background:rgba(255,255,255,.1);border-radius:4px}
-    .hero{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem}
-    .hero h1{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:.5rem}
-    .hero p{font-size:1.125rem;margin-bottom:1.5rem}
-    .btn{background:#fff;color:var(--peach);border:none;padding:.75rem 1.5rem;border-radius:50px;font-size:1rem;cursor:pointer;transition:.3s}
-    .btn:hover{transform:scale(1.05)}
-    .search-bar{width:90%;max-width:600px;margin:1rem auto;padding:.75rem 1rem;border:none;border-radius:50px;background:rgba(255,255,255,.2);color:#fff;outline:none;font-size:1rem}
-    .search-bar:focus{box-shadow:0 0 0 2px #fff}
-    .tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;padding:1rem}
-    .tab{background:rgba(255,255,255,.2);color:#fff;padding:.5rem 1rem;border-radius:50px;cursor:pointer;font-weight:600;transition:.3s}
-    .tab.active{background:#fff;color:var(--peach);transform:scale(1.05)}
-    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;padding:1rem}
-    .card{background:rgba(255,255,255,.15);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
-    .card:hover{transform:translateY(-4px)}
-    .card img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.card-body{padding:1rem;flex:1;display:flex;flex-direction:column}
-    .card-title{font-size:1.125rem;margin-bottom:.25rem}
-    .card-price{font-weight:600;margin-bottom:.5rem}
-    .qty-row{display:flex;align-items:center;gap:.5rem;margin-top:auto}
-    .qty-btn{background:#fff;color:var(--peach);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:1.125rem;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:.2s}
-    .qty-btn:hover{transform:scale(1.2)}
-    .cart-icon{position:relative;cursor:pointer}
-    .cart-count{position:absolute;top:-6px;right:-6px;background:#fff;color:var(--peach);border-radius:50%;width:18px;height:18px;font-size:.7rem;display:grid;place-items:center}
-    .cart-modal{position:fixed;inset:0;background:rgba(0,0,0,.3);backdrop-filter:blur(6px);display:none;place-items:center;z-index:2000}
-    .cart-modal.open{display:grid}
-    .cart-content{background:rgba(255,255,255,.9);color:#333;border-radius:var(--radius);width:100%;max-width:400px;max-height:80vh;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem}
-    .cart-item{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid #eee}
-    .cart-total{font-weight:700;font-size:1.25rem;text-align:center}
-    .checkout-btn{background:#fff;color:var(--peach);border:none;padding:.75rem;border-radius:var(--radius);cursor:pointer;font-size:1rem}
-    .map{width:100%;height:250px;border:none;border-radius:var(--radius)}
-    footer{background:#fff;color:var(--peach);text-align:center;padding:1rem;font-size:.875rem}
-    .form-field {display: block; width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: var(--radius);}
-    select.form-field {appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;touch-action:manipulation}
     
-    @media(min-width:600px){
-      header{padding:1rem 2rem}
-      .burger{display:none}
-      nav{position:static;display:flex !important;flex-direction:row;gap:1rem;background:none;max-height:none;opacity:1}
-    }
-    .onepunchman {
-      display: flex;
-      justify-content: center;
+    /* 🔵 Синій текст заголовку */
+    h1{margin:20px 0 10px;font-size:clamp(1.5rem, 6vw, 2.4em);text-shadow:0 0 10px #0ff,0 0 20px #0ff;animation:glow 2s infinite alternate;text-align:center;padding:0 15px;}
+    @keyframes glow{from{text-shadow:0 0 10px #0ff,0 0 20px #0ff}to{text-shadow:0 0 20px #0ff,0 0 30px #0ff,0 0 40px #0ff}}
 
+    /* АДАПТИВНІ СТИЛІ ДЛЯ ГОЛОВНОГО МЕНЮ */
+    #mainMenu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s;
+      padding: 20px;
     }
+    
+    #mainMenu.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    
+    .menu-title {
+      font-size: clamp(1.8rem, 8vw, 4rem);
+      margin-bottom: clamp(15px, 4vh, 30px);
+      text-align: center;
+      color: #ffeb3b;
+      text-shadow: 0 0 10px #ff9800;
+      line-height: 1.2;
+      padding: 0 15px;
+    }
+    
+    .menu-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 2.5vh, 20px);
+      width: 100%;
+      max-width: 500px;
+    }
+    
+    .menu-btn {
+      padding: clamp(12px, 3vh, 18px) clamp(20px, 5vw, 30px);
+      font-size: clamp(1rem, 4vw, 1.4rem);
+      background: linear-gradient(45deg, #ff004c, #ff7b00);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      width: 100%;
+    }
+    
+    .menu-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff7b00;
+    }
+    
+    /* АДАПТИВНІ СТИЛІ ДЛЯ МЕНЮ НАЛАШТУВАНЬ - ПЕРЕРОБЛЕНІ ВКЛАДКИ */
+    #settingsMenu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10000;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    
+    .settings-title {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      margin-bottom: clamp(15px, 3vh, 20px);
+      color: #0ff;
+      text-align: center;
+      padding: 0 15px;
+    }
+    
+    /* НОВІ СТИЛІ ДЛЯ ВКЛАДОК З МОЖЛИВІСТЮ ЗАКРИТИ */
+    .settings-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+    
+    .settings-tab {
+      padding: clamp(12px, 2.5vh, 18px) clamp(15px, 4vw, 25px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .settings-tab:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    .settings-tab.active {
+      background: rgba(0, 255, 255, 0.2);
+      border-color: #0ff;
+      box-shadow: 0 0 15px #0ff;
+    }
+    
+    .tab-indicator {
+      font-size: 0.8em;
+      opacity: 0.8;
+    }
+    
+    .tab-content {
+      width: 100%;
+      max-width: 600px;
+      min-height: 300px;
+      transition: all 0.3s ease;
+    }
+    
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.3s ease;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: clamp(15px, 3vh, 25px);
+      margin-bottom: 20px;
+    }
+    
+    .tab-pane.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .settings-options {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 2vh, 15px);
+      width: 100%;
+    }
+    
+    .graphics-option {
+      padding: clamp(12px, 2.5vh, 18px) clamp(12px, 3vw, 20px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+    }
+    
+    .graphics-option:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-3px);
+    }
+    
+    .graphics-option.selected {
+      border-color: #0ff;
+      background: rgba(0, 255, 255, 0.15);
+      box-shadow: 0 0 10px #0ff;
+    }
+    
+    .graphics-option h3 {
+      font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+      margin-bottom: 8px;
+      color: #ffeb3b;
+    }
+    
+    .graphics-option p {
+      font-size: clamp(0.8rem, 2.8vw, 0.95rem);
+      margin: 5px 0;
+      opacity: 0.9;
+    }
+    
+    /* АУДІО КНОПКИ В НАЛАШТУВАННЯХ */
+    .audio-controls {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 2vh, 15px);
+      width: 100%;
+    }
+    
+    .audio-control {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: clamp(10px, 2vh, 15px) clamp(10px, 3vw, 15px);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+    }
+    
+    .audio-label {
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .volume-slider {
+      width: 100%;
+      height: 8px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      outline: none;
+    }
+    
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0ff;
+      cursor: pointer;
+      box-shadow: 0 0 8px #0ff;
+    }
+    
+    .back-btn {
+      margin-top: clamp(15px, 3vh, 25px);
+      padding: clamp(10px, 2.5vh, 14px) clamp(20px, 5vw, 30px);
+      background: linear-gradient(45deg, #ff004c, #ff7b00);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      width: 100%;
+      max-width: 300px;
+    }
+    
+    .back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff7b00;
+    }
+    
+    /* АДАПТИВНІ СТИЛІ ДЛЯ ПОСІБНИКА */
+    #tutorialMenu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10000;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    
+    .tutorial-title {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      margin-bottom: clamp(12px, 2.5vh, 18px);
+      color: #ffeb3b;
+      text-align: center;
+      padding: 0 15px;
+    }
+    
+    .tutorial-content {
+      width: 100%;
+      max-width: 700px;
+      max-height: 60vh;
+      overflow-y: auto;
+      padding: clamp(12px, 2.5vh, 18px);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      margin-bottom: clamp(12px, 2.5vh, 18px);
+    }
+    
+    .tutorial-page {
+      display: none;
+    }
+    
+    .tutorial-page.active {
+      display: block;
+    }
+    
+    .tutorial-page h3 {
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      margin-bottom: 15px;
+      color: #ffeb3b;
+    }
+    
+    .tutorial-page p {
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    
+    /* ОНОВЛЕНІ СТИЛІ ДЛЯ СПИСКУ У ПОСІБНИКУ */
+    .tutorial-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 15px 0;
+    }
+    
+    .tutorial-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+    
+    /* Кружечки з іконками для пунктів посібника */
+    .tutorial-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      font-size: 1.5em;
+      flex-shrink: 0;
+    }
+    
+    /* Кнопка в посібнику, як у грі - ОНОВЛЕНА */
+    .tutorial-main-button {
+      padding: clamp(12px, 2.5vh, 16px) clamp(20px, 4vw, 30px);
+      font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #ff004c, #ff7b00);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff7b00;
+      transition: 0.2s;
+      margin: 15px auto;
+      display: block;
+      min-width: 200px;
+      width: 100%;
+      max-width: 300px;
+      text-align: center;
+    }
+    
+    .graphics-high .tutorial-main-button {
+      animation: floatAnimation 3s ease-in-out infinite;
+    }
+    
+    .tutorial-main-button:hover {
+      transform: scale(1.05);
+    }
+    
+    .tutorial-main-button:active {
+      transform: scale(0.95);
+    }
+    
+    /* Кнопки для демонстрації елементів */
+    .tutorial-element-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      margin: 8px;
+      cursor: pointer;
+      font-size: 1.3em;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    
+    .tutorial-element-btn:hover {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Контейнер для кнопок в посібнику */
+    .tutorial-elements-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    
+    .tutorial-nav {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 700px;
+      gap: 10px;
+    }
+    
+    .tutorial-btn {
+      padding: clamp(8px, 2vh, 10px) clamp(12px, 3vw, 20px);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: clamp(0.85rem, 2.8vw, 1rem);
+      flex: 1;
+    }
+    .tutorial-element2-btn{     display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 57px;
+      height: 57px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      margin: 8px;
+      cursor: pointer;
+      font-size: 1.3em;
+      transition: all 0.3s;
+      flex-shrink: 0;}
+     
+    
+    .tutorial-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .tutorial-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Медіа-запити для дуже малих екранів */
+    @media (max-width: 480px) {
+      .menu-buttons {
+        max-width: 100%;
+      }
+      
+      .settings-tabs, .settings-options, .tutorial-content, .tutorial-nav {
+        max-width: 100%;
+      }
+      
+      .tutorial-content {
+        max-height: 50vh;
+      }
+    }
+    
+    @media (max-height: 600px) {
+      .menu-title {
+        margin-bottom: 10px;
+      }
+      
+      .menu-buttons {
+        gap: 8px;
+      }
+      
+      .tutorial-content {
+        max-height: 45vh;
+      }
+      
+      .tab-content {
+        min-height: 200px;
+      }
+    }
+
+    /* РЕЖИМИ ГРАФІКИ */
+    /* Високі ефекти графіки */
+    .high-graphics-effects {
+      display: none;
+    }
+    
+    .graphics-high .high-graphics-effects {
+      display: block;
+    }
+    
+    /* Плавучі анімації для високої графіки */
+    .graphics-high #mainButton {
+      animation: floatAnimation 3s ease-in-out infinite;
+    }
+    
+    .graphics-high #mainButton:active {
+      animation: none;
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    
+    @keyframes floatAnimation {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-15px); }
+    }
+    
+    /* Світлові ефекти для високої графіки */
+    .graphics-high .upgrade {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .graphics-high .upgrade::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: lightSpin 8s linear infinite;
+      z-index: -1;
+    }
+    
+    @keyframes lightSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Додаткові сніжинки для високої графіки */
+    .graphics-high .snowflake {
+      filter: drop-shadow(0 0 3px rgba(255,255,255,0.7));
+    }
+    
+    .graphics-high .snowflake::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+    
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+    
+    /* Партикули для високої графіки */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      animation: particleFloat linear infinite;
+    }
+    
+    @keyframes particleFloat {
+      to { transform: translateY(-100vh); }
+    }
+    
+    /* Нова анімація для зникнення оленів/ялинок */
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.5); }
+    }
+    
+    .fade-out {
+      animation: fadeOut 0.5s forwards !important;
+    }
+
+    /* Решта стилів залишаються без змін */
+    #hpBar{position:fixed;top:10px;left:10px;background:rgba(0,0,0,.8);border:1px solid #ff4c4c;border-radius:6px;padding:6px 10px;font-size:.9em;color:#ff4c4c;opacity:0;transition:opacity .3s;z-index:1000;pointer-events:none}
+    #hpBar.show{opacity:1}
+    #hpBarText{font-weight:bold}
+    .top-buttons{position:fixed;top:10px;right:10px;display:flex;gap:8px;z-index:999;pointer-events:none}
+    .top-btn{padding:6px 12px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.4);border-radius:6px;cursor:pointer;font-size:.85em;pointer-events:auto}
+    #achBtn{background:rgba(255,215,0,.25);border-color:gold;color:gold}
+    #updBtn{background:rgba(0,255,255,.25);border-color:cyan;color:cyan}
+    #soundBtn{background:rgba(0,255,0,.25);border-color:#0f0;color:#0f0}
+
+    .modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:20px;width:90%;max-width:320px;max-height:70vh;overflow-y:auto;display:none;flex-direction:column;gap:10px;z-index:2000}
+    .modal.show{display:flex;animation:slideDown .4s ease}
+    .modal.hide{animation:slideUp .4s ease forwards}
+    @keyframes slideDown{from{transform:translate(-50%,-150%);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+    @keyframes slideUp{from{transform:translate(-50%,-50%);opacity:1}to{transform:translate(-50%,-150%);opacity:0}}
+
+    .modal-close{align-self:flex-end;cursor:pointer;font-size:1.2em}
+    .update-item{background:rgba(255,255,255,.1);border-radius:6px;padding:8px;font-size:.8em}
+    .update-ver{font-weight:bold;color:#ffeb3b}
+    .update-desc{margin-top:4px;opacity:.8}
+    #achPopups{position:fixed;top:60px;right:10px;display:flex;flex-direction:column;gap:8px;z-index:998}
+    .ach-popup{background:rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:10px;width:220px;font-size:.8em;animation:bounceIn .5s ease}
+    @keyframes bounceIn{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:scale(1);opacity:1}}
+    #gameArea{position:relative;width:90vw;max-width:600px;height:50vh;min-height:300px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);border-radius:15px;overflow:hidden;box-shadow:0 0 20px rgba(0,200,255,.5);margin-bottom:20px}
+    #scoreBoard{position:absolute;top:10px;left:10px;font-size:1.2em}
+    #mainButton{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:clamp(15px, 3vh, 20px) clamp(25px, 5vw, 35px);font-size:clamp(1.2em, 4vw, 1.5em);border:none;border-radius:50px;background:linear-gradient(45deg,#ff004c,#ff7b00);color:#fff;cursor:pointer;box-shadow:0 0 15px #ff7b00;transition:.2s;white-space:nowrap;}
+    #mainButton:hover{transform:translate(-50%,-50%) scale(1.1)}
+    #mainButton:active{transform:translate(-50%,-50%) scale(.95)}
+    #bossPanel{position:absolute;top:10px;right:10px;width:clamp(180px, 40vw, 220px);background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:8px 10px;font-size:.95em;display:none;flex-direction:column;gap:6px;z-index:1001}
+    #bossPanel.show{display:flex}
+    #bossTimer{font-weight:bold;color:#ffeb3b}
+    #bossHPbar{height:10px;background:#333;border-radius:5px;overflow:hidden}
+    #bossHPfill{height:100%;background:linear-gradient(90deg,#ff004c,#ff7b00);width:100%;transition:width .2s}
+    #bossSprite{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(80px, 20vw, 120px);height:clamp(80px, 20vw, 120px);font-size:clamp(60px, 15vw, 100px);cursor:pointer;animation:bossAppear .6s ease, bossFloat 1s infinite alternate .6s;user-select:none}
+    @keyframes bossAppear{from{transform:translate(-50%,150vh)}to{transform:translate(-50%,-50%)}}
+    @keyframes bossFloat{from{transform:translate(-50%,-50%) translateY(-10px)}to{transform:translate(-50%,-50%) translateY(10px)}}
+    @keyframes bossDefeat{to{transform:translate(-50%,-150%) scale(2);opacity:0}}
+    #bossTab{position:fixed;bottom:10px;right:10px;padding:8px 14px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:8px;cursor:pointer;display:none}
+    #bossTab.show{display:block}
+    #bossMenu{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.9);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:20px;width:90%;max-width:320px;display:none;flex-direction:column;gap:10px}
+    #bossMenu.show{display:flex;animation:slideDown .4s ease}
+    #bossMenu button{padding:8px 12px;border:none;border-radius:6px;background:#ff004c;color:#fff;cursor:pointer}
+    #shop{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;padding:0 15px;width:100%;max-width:800px;}
+    .upgrade{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:12px 15px;width:clamp(140px, 45vw, 180px);text-align:center;transition:.2s;cursor:pointer}
+    .upgrade:hover{background:rgba(255,255,255,.25);transform:translateY(-3px)}
+    .upgrade.disabled{opacity:.5;cursor:not-allowed}
+    .upgrade h3{font-size:1.1em;margin-bottom:5px}
+    .upgrade p{font-size:.9em;margin-bottom:8px}
+    .upgrade .price{font-weight:bold;color:#ffeb3b}
+    .upgrade.tree-green{border-color:#00c853}
+    .upgrade.toys-upgrade{border-color:#ff9800}
+    .snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none}
+    .snowflake{position:absolute;top:-20px;background:#fff;border-radius:50%;opacity:.8;animation:fall linear infinite}
+    @keyframes fall{to{transform:translateY(105vh)}}
+
+    /* 🔴 АДАПТИВНА SVG-ГІРЛЯНДА - ПОЛІПШЕНА ВЕРСІЯ 3.0 */
+    .garland-led{
+      width: 28px;
+      height: 28px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="%23ff004c"/><circle cx="32" cy="32" r="20" fill="%23ffeb3b" opacity="0.8"/><circle cx="32" cy="32" r="12" fill="%23fff" opacity="0.6"/></svg>') center/contain no-repeat;
+      display: inline-block;
+      margin: 2px;
+      filter: drop-shadow(0 0 4px #ff004c);
+      animation: garlandColorShift 3s infinite alternate;
+    }
+    
+    @keyframes garlandColorShift {
+      0% { filter: drop-shadow(0 0 4px #ff004c) hue-rotate(0deg); }
+      25% { filter: drop-shadow(0 0 4px #ff00ff) hue-rotate(90deg); }
+      50% { filter: drop-shadow(0 0 4px #00ffff) hue-rotate(180deg); }
+      75% { filter: drop-shadow(0 0 4px #ffff00) hue-rotate(270deg); }
+      100% { filter: drop-shadow(0 0 4px #ff004c) hue-rotate(360deg); }
+    }
+
+    /* АДАПТИВНІ ГІРЛЯНДИ - ПОКРАЩЕНА ВЕРСІЯ ДЛЯ ВСІХ РОЗМІРІВ ЕКРАНІВ */
+    .garland-row{
+      position: fixed;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .garland-top    { top: 0; left: 0; width: 100%; justify-content: center; flex-wrap: nowrap; overflow: hidden; }
+    .garland-bottom { bottom: 0; left: 0; width: 100%; justify-content: center; flex-wrap: nowrap; overflow: hidden; }
+    .garland-left   { left: 0; top: 0; height: 100%; flex-direction: column; align-items: center; flex-wrap: nowrap; overflow: hidden; }
+    .garland-right  { right: 0; top: 0; height: 100%; flex-direction: column; align-items: center; flex-wrap: nowrap; overflow: hidden; }
+
+    /* Іграшки - на задньому фоні */
+    .toy {
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+      font-size: 20px;
+      animation: toyFloat 3s infinite alternate ease-in-out;
+      opacity: 0.2;
+    }
+    
+    @keyframes toyFloat {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    .deer{position:absolute;width:60px;height:60px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23c62828"/><text x="50" y="60" text-anchor="middle" fill="white" font-size="40">🦌</text></svg>') center/contain no-repeat;cursor:pointer;animation:appear .3s}
+    .burst{animation:burst .4s forwards}@keyframes burst{to{transform:scale(2);opacity:0}}@keyframes appear{from{transform:scale(0)}to{transform:scale(1)}}
+    .gift{position:absolute;width:32px;height:32px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="20" width="80" height="60" rx="5" fill="%23e91e63"/><rect x="40" y="20" width="20" height="60" fill="%23fdd835"/><rect x="10" y="45" width="80" height="10" fill="%23fdd835"/></svg>') center/contain no-repeat;cursor:pointer;opacity:.35;transition:opacity .2s;animation:none;z-index:10}
+    .gift:hover{opacity:.9}
+    #bonusTimer{position:fixed;top:60px;left:10px;background:rgba(0,0,0,.8);border:1px solid #0ff;border-radius:6px;padding:6px 10px;font-size:.9em;color:#0ff;display:none}
+    #bonusTimer.show{display:block}
+    .tree{position:absolute;width:60px;height:60px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="60" text-anchor="middle" fill="%2300c853" font-size="50">🌲</text></svg>') center/contain no-repeat;cursor:pointer;animation:appear .3s}
+    .tree.burst{animation:burst .4s forwards}
+    .gift-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:14px 20px;font-size:1.1em;text-align:center;animation:fadeInOut 2.5s forwards;z-index:1500}
+    .gift-icon{font-size:2em;margin-bottom:4px}
+    .gift-title{font-weight:bold;margin-bottom:2px}
+    .gift-chance{font-size:.8em;opacity:.7}
+    @keyframes fadeInOut{0%{opacity:0;transform:translate(-50%,-40%)}15%{opacity:1;transform:translate(-50%,-50%)}85%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-60%)}}
+    .bomb{position:absolute;width:50px;height:50px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23333"/><text x="50" y="65" text-anchor="middle" fill="%23ffeb3b" font-size="60">💣</text></svg>') center/contain no-repeat;cursor:pointer;animation:appear .3s}
+    .bomb.burst{animation:burst .4s forwards}
+
+    /* Новий стиль для екрана поразки */
+    #gameOverModal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.95);
+      border: 2px solid #ff004c;
+      border-radius: 15px;
+      padding: 20px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 80vh;
+      text-align: center;
+      z-index: 3000;
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      box-shadow: 0 0 30px rgba(255, 0, 76, 0.7);
+      overflow-y: auto;
+    }
+    
+    #gameOverModal.show {
+      display: flex;
+      animation: gameOverAppear 0.5s ease;
+    }
+    
+    @keyframes gameOverAppear {
+      from { opacity: 0; transform: translate(-50%, -60%); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+    
+    .game-over-title {
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      color: #ff004c;
+      text-shadow: 0 0 10px #ff004c;
+      margin-bottom: 10px;
+    }
+    
+    .game-over-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 15px 0;
+    }
+    
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .stat-label {
+      color: #aaa;
+      font-size: 0.9em;
+    }
+    
+    .stat-value {
+      color: #ffeb3b;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+    
+    #restartButton {
+      padding: 12px 30px;
+      font-size: 1.1em;
+      background: linear-gradient(45deg, #ff004c, #ff7b00);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    #restartButton:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff7b00;
+    }
+
+    /* Стиль для сповіщення про бонус іграшок */
+    .toy-boost-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid #ff9800;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-size: 0.9em;
+      text-align: center;
+      animation: fadeInOut 2s forwards;
+      z-index: 1500;
+    }
+
+    /* АДАПТИВНІСТЬ ДЛЯ ГОРИЗОНТАЛЬНОЇ ОРІЄНТАЦІЇ */
+    @media (orientation: landscape) and (max-height: 600px) {
+      h1 {
+        font-size: 1.8rem;
+        margin: 10px 0;
+      }
+      
+      #gameArea {
+        height: 70vh;
+        margin-bottom: 10px;
+      }
+      
+      .menu-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+      
+      .tutorial-content {
+        max-height: 50vh;
+      }
+      
+      .upgrade {
+        width: clamp(130px, 30vw, 160px);
+        padding: 10px 12px;
+      }
+    }
+
+    /* Для дуже великих екранів */
+    @media (min-width: 1200px) {
+      .garland-led {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    /* Для дуже маленьких екранів */
+    @media (max-width: 350px) {
+      .garland-led {
+        width: 24px;
+        height: 24px;
+      }
+      
+      .upgrade {
+        width: 100%;
+        max-width: 140px;
+      }
+    }
+.tutorial-main-button {
+  position: relative; /* прибрати позицію absolute або fixed, якщо була */
+  margin: 15px auto;
+  display: block;
+  max-width: 300px;
+  width: 80%;          /* щоб адаптувалась під різні екрани */
+  box-sizing: border-box;
+  white-space: normal; /* щоб текст не виходив за межі */
+  word-wrap: break-word;
+  transition: transform 0.2s ease;
+  /* Приберіть animation на цю кнопку, якщо є */
+  animation: none !important;
+}
+
+/* Якщо у вас є клас для високої графіки, краще прибрати анімацію з кнопки: */
+.graphics-high .tutorial-main-button {
+  animation: none !important;
+}
+#shop {
+  display: grid;
+  gap: 12px;
+  justify-content: center;
+  grid-template-columns: repeat(2, 1fr); /* За замовчуванням 2 колонки */
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+  padding: 0 15px;
+}
+
+.upgrade {
+  width: 100%;
+  max-width: 280px;
+  box-sizing: border-box;
+}
+
+/* На дуже великих екранах - 1 рядок (усі кнопки в одному рядку, як раніше) */
+@media (min-width: 800px) {
+  #shop {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .upgrade {
+    width: auto;
+    min-width: 140px; /* Можна коригувати */
+    max-width: none;
+  }
+}
   </style>
 </head>
-
 <body>
-  <!-- плаваючі іконки -->
-  <div class="floating-icons" id="floatIcons"></div>
 
-  <header>
-    <div class="logo">Kisso</div>
-    <div class="burger" onclick="toggleNav()" aria-label="Меню">
-      <span></span><span></span><span></span>
-    </div>
-    <nav id="main-nav">
-      <a href="#menu">Меню</a>
-      <a href="#contacts">Контакти</a>
-    </nav>
-    <div class="cart-icon" onclick="toggleCart()" aria-label="Кошик">
-      <i class="fa-solid fa-basket-shopping" style="color:#fff;font-size:1.4rem"></i>
-      <span class="cart-count" id="count">0</span>
-    </div>
-  </header>
+<!-- Головне меню -->
+<div id="mainMenu">
+  <div class="menu-title">🎄 Новорічний Клікер 🎄</div>
+  <div class="menu-buttons">
+    <button class="menu-btn" id="startGameBtn">Почати гру</button>
+    <button class="menu-btn" id="settingsBtn">Налаштування</button>
+    <button class="menu-btn" id="tutorialBtn">Посібник</button>
+  </div>
+</div>
 
-  <main>
-    <section class="hero">
-      <h1>Смак, що надихає</h1>
-      <p>Доставка або столики 1-30 • <a href="tel:+380660209675" style="color:#fff">+38 (066) 020-96-75</a></p>
-      <button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Меню</button>
-    </section>
-    <div class = "onepunchman">
-      <input class="search-bar" id="searchInput" placeholder="🔎 Пошук по меню…" aria-label="Пошук">
+<!-- Меню налаштувань -->
+<div id="settingsMenu">
+  <div class="settings-title">Налаштування</div>
+  
+  <!-- ОНОВЛЕНІ ВКЛАДКИ НАЛАШТУВАНЬ -->
+  <div class="settings-tabs">
+    <button class="settings-tab" data-tab="graphics">
+      🎨 Графіка
+      <span class="tab-indicator">▼</span>
+    </button>
+    
+    <button class="settings-tab" data-tab="audio">
+      🔊 Музика
+      <span class="tab-indicator">▼</span>
+    </button>
+  </div>
+  
+  <!-- Вміст вкладок -->
+  <div class="tab-content">
+    <!-- Вкладка графіки -->
+    <div class="tab-pane" id="graphics-tab">
+      <div class="settings-options">
+        <div class="graphics-option" data-level="low">
+          <h3>Низька графіка</h3>
+          <p>Рекомендовано для старих телефонів</p>
+          <p>• Мінімальні ефекти</p>
+          <p>• Відсутність анімацій</p>
+          <p>• Менше сніжинок</p>
+        </div>
+        <div class="graphics-option" data-level="medium">
+          <h3>Середня графіка</h3>
+          <p>Рекомендовано для простих телефонів</p>
+          <p>• Обмежені ефекти</p>
+          <p>• Основні анімації</p>
+          <p>• Середня кількість сніжинок</p>
+        </div>
+        <div class="graphics-option" data-level="high">
+          <h3>Висока графіка</h3>
+          <p>Рекомендовано для комп'ютерів</p>
+          <p>• Повні ефекти</p>
+          <p>• Усі анімації</p>
+          <p>• Багато сніжинок</p>
+          <p>• Плавучі ефекти</p>
+          <p>• Світлові ефекти</p>
+        </div>
+      </div>
     </div>
     
-
-    <section id="menu">
-      <div class="tabs">
-        <button class="tab active" data-cat="pizza">Піца</button>
-        <button class="tab" data-cat="main">Страви</button>
-        <button class="tab" data-cat="drink">Напої</button>
-        <button class="tab" data-cat="alcohol">Алкоголь</button>
-        <button class="tab" data-cat="dessert">Десерти</button>
-        <button class="tab" data-cat="banquet">Банкети</button>
-        <button class="tab" data-cat="promo">Акції 🎁</button>
-      </div>
-      <div class="menu-grid" id="menuGrid"></div>
-<!-- блок оцінки -->
-      <div class="rate-block">
-        <button class="btn" onclick="openRate()">
-          <i class="fa-regular fa-face-smile"></i>Оцінити страви
-        </button>
-        <div class="star-rating" id="starRating" style="display:none;">
-          <i class="fa-regular fa-star" data-s="1"></i>
-          <i class="fa-regular fa-star" data-s="2"></i>
-          <i class="fa-regular fa-star" data-s="3"></i>
-          <i class="fa-regular fa-star" data-s="4"></i>
-          <i class="fa-regular fa-star" data-s="5"></i>
+    <!-- Вкладка музики -->
+    <div class="tab-pane" id="audio-tab">
+      <div class="audio-controls">
+        <div class="audio-control">
+          <div class="audio-label">🔊 Загальна гучність</div>
+          <input type="range" min="0" max="100" value="50" class="volume-slider" id="masterVolume">
+        </div>
+        <div class="audio-control">
+          <div class="audio-label">🎵 Музика</div>
+          <input type="range" min="0" max="100" value="50" class="volume-slider" id="musicVolume">
+        </div>
+        <div class="audio-control">
+          <div class="audio-label">🔊 Звуки</div>
+          <input type="range" min="0" max="100" value="70" class="volume-slider" id="sfxVolume">
         </div>
       </div>
-    </section>
-
-    <section id="contacts" style="padding:2rem 1rem;text-align:center">
-      <h2>Контакти</h2>
-      <p><strong>📍 Коломия, вул. Івана Миколайчука, 78200</strong></p>
-      <p><strong>📞 <a href="tel:+380660209675" style="color:#fff;font-size:1.25rem">+38 (066) 020-96-75</a></strong></p>
-      <iframe class="map" loading="lazy"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2540.123456789!2d25.0379!3d48.5296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0:0x0!2zNDjCsDMxJzQ2LjYiTiAyNcKwMDInMTYuNCJF!5e0!3m2!1suk!2sua!4v1620000000000!5m2!1suk!2sua"
-              allowfullscreen="" aria-label="Ми на мапі"></iframe>
-      <br>
-      <a class="btn" href="https://maps.google.com/?q=48.5296,25.0379" target="_blank" rel="noopener">Маршрут</a>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2025 Kisso • <a href="tel:+380660209675">+38 (066) 020-96-75</a></p>
-    <p>⏰ Пн–Нд: 10:00–22:00</p>
-    <div style="font-size:1.3rem;margin-top:.5rem">
-      <a href="https://instagram.com/kisso_kolomiya" target="_blank" style="color:var(--peach);margin-right:.5rem"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://t.me/kisso_bot" target="_blank" style="color:var(--peach)"><i class="fa-brands fa-telegram"></i></a>
-    </div>
-  </footer>
-
-  <!-- Cart Modal -->
-  <div class="cart-modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-    <div class="cart-content">
-      <button onclick="toggleCart()" style="align-self:flex-end;background:none;border:none;font-size:1.5rem;cursor:pointer" aria-label="Закрити">✖</button>
-      <h2 id="cartTitle">Кошик</h2>
-      <div id="cartItems"></div>
-      <div class="cart-total">Разом: <span id="cartTotal">0</span> грн</div>
-      <form id="orderForm" onsubmit="handleOrder(event)">
-        <select name="deliveryType" class="form-field" required onchange="toggleFields(this)">
-          <option value="" disabled selected>Оберіть спосіб</option>
-          <option value="delivery">Доставка</option>
-          <option value="cafe">У кафе</option>
-        </select>
-        <input name="name" id="fieldName" class="form-field" placeholder="Ім'я" required>
-        <input name="phone" id="fieldPhone" class="form-field" type="tel" pattern="[0-9+]{10,}" placeholder="+380..." required>
-        <input name="address" id="fieldAddr" class="form-field" placeholder="Адреса доставки">
-        <div id="tableRow" style="display:none">
-          <label>Столик №</label>
-          <select name="table" id="selectTable" class="form-field"></select>
-        </div>
-        <button type="submit" class="checkout-btn">Оформити</button>
-      </form>
     </div>
   </div>
+  
+  <button class="back-btn" id="settingsBackBtn">Назад</button>
+</div>
 
-  <script>
-    /* ---------- DATA ---------- */
-    const menuData={
-      pizza:[
-        {name:'Маргарита',price:199,img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=600&q=60',promo:true},
-        {name:'Пеппероні',price:219,img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=60'},
-        {name:'4 Сири',price:249,img:'https://images.unsplash.com/photo-1604382354936-07c3d9983bd3?auto=format&fit=crop&w=600&q=60'}
-      ],
-      main:[
-        {name:'Паста Карбонара',price:179,img:'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=60',promo:true},
-{name:'Лазанья',price:209,img:'https://images.unsplash.com/photo-1619895092538-128341789043?auto=format&fit=crop&w=600&q=60'}
-      ],
-      drink:[
-        {name:'Лимонад',price:35,img:'https://cdn.metro-online.com/-/media/Project/MCW/UA_Metro/Blog/2021/07_2021/Klasychnyy-lymonad/Metro_shop_45945933?auto=format&fit=crop&w=600&q=60',promo:true},
-        {name:'Кола',price:45,img:'https://images.unsplash.com/photo-1581636625402-29b2ca8b8e35?auto=format&fit=crop&w=600&q=60'},
-        {name:'пепсі',price:45,img:'https://images.unsplash.com/photo-1581636625402-29b2ca8b8e35?auto=format&fit=crop&w=600&q=60'}
-      ],
-      alcohol:[
-        {name:'Пиво 0.5',price:55,img:'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=60'},
-        {name:'Вино 0.7',price:199,img:'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=60'}
-      ],
-      dessert:[
-        {name:'Тірамісу',price:99,img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=60',promo:true},
-        {name:'Чізкейк',price:109,img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=60'}
-      ],
-      banquet:[
-        {name:'Банкет 6 осіб',price:699,img:'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=60'},
-        {name:'Банкет 10 осіб',price:999,img:'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=60'}
-      ],
-      promo:[]
-    };
-    /* збираємо акції з усіх категорій */
-    Object.values(menuData).forEach(arr=>{
-      arr.forEach(item=>{if(item.promo) menuData.promo.push(item)});
+<!-- Посібник -->
+<div id="tutorialMenu">
+  <div class="tutorial-title">Посібник по грі</div>
+  <div class="tutorial-content">
+    <div class="tutorial-page active" id="page1">
+      <h3>Основна механіка</h3>
+      <p>Натискайте на кнопку в центрі екрану, щоб заробляти бали:</p>
+      <button class="tutorial-main-button" id="tutorialMainButton">Клацни мене!</button>
+      <p>Кожен клік приносить вам певну кількість балів, яку можна збільшити за допомогою покращень.</p>
+    </div>
+    <div class="tutorial-page" id="page2">
+      <h3>Покращення</h3>
+      <p>У магазині ви можете купити різні покращення:</p>
+      <ul class="tutorial-list">
+        <li>
+          <div class="tutorial-icon">❄️</div>
+          <div>
+            <strong>Автоклік</strong> - автоматично заробляє бали кожну секунду
+          </div>
+        </li>
+        <li>
+          <div class="tutorial-icon">🔥</div>
+          <div>
+            <strong>Множник</strong> - збільшує кількість балів за клік
+          </div>
+        </li>
+        <li>
+          <div class="tutorial-icon">🦌</div>
+          <div>
+            <strong>Олені</strong> - з'являються на полі та дають додаткові бали
+          </div>
+        </li>
+        <li>
+          <div class="tutorial-icon">✨</div>
+          <div>
+            <strong>Гірлянда</strong> - подвоює всю економіку
+          </div>
+        </li>
+        <li>
+          <div class="tutorial-icon">🎁</div>
+          <div>
+            <strong>Подарунок</strong> - збільшує множник
+          </div>
+        </li>
+        <li>
+          <div class="tutorial-icon">🌲</div>
+          <div>
+            <strong>Ялинка</strong> - з'являється після розблокування та дає багато балів
+          </div>
+        </li>
+        <li>
+          <div class="tutorial-icon">🧸</div>
+          <div>
+            <strong>Іграшки</strong> - дають випадкові бонуси до економіки, урону чи удачі
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="tutorial-page" id="page3">
+      <h3>Боси та життя</h3>
+      <p>Після досягнення певної кількості балів з'являються боси:</p>
+      <div class="tutorial-elements-row">
+        <button class="tutorial-element-btn">🎅</button>
+        <button class="tutorial-element-btn">⛄</button>
+        <button class="tutorial-element-btn">👸</button>
+        <button class="tutorial-element-btn">🎁</button>
+      </div>
+      <p>У вас є обмежена кількість життів. Якщо вони закінчаться - гра закінчується.</p>
+      <p>Життя можна збільшити в меню босів, натиснувши кнопку "Боси" внизу екрану.</p>
+      <button class="tutorial-element2-btn" style="margin: 15px auto; display: block;">📜 Боси</button>
+    </div>
+    <div class="tutorial-page" id="page4">
+      <h3>Додаткові можливості</h3>
+      <p>У правому верхньому кутку є кнопки:</p>
+      <div class="tutorial-elements-row">
+        <button class="tutorial-element-btn">🏆</button>
+        <button class="tutorial-element-btn">📋</button>
+        <button class="tutorial-element-btn">🔊</button>
+      </div>
+      <p>Також є бонуси, які випадково з'являються на полі:</p>
+      <div class="tutorial-elements-row">
+        <button class="tutorial-element-btn">💣</button>
+        <button class="tutorial-element-btn">🎁</button>
+      </div>
+      <p>Кожен елемент гри має свою функцію:</p>
+      <ul class="tutorial-list">
+        <li>
+          <div class="tutorial-icon">💣</div>
+          <div><strong>Бомби</strong> - віднімають життя при кліку</div>
+        </li>
+        <li>
+          <div class="tutorial-icon">🎁</div>
+          <div><strong>Подарунки</strong> - дають тимчасові бонуси</div>
+        </li>
+        <li>
+          <div class="tutorial-icon">🏆</div>
+          <div><strong>Досягнення</strong> - показує ваші досягнення</div>
+        </li>
+        <li>
+          <div class="tutorial-icon">📋</div>
+          <div><strong>Оновлення</strong> - історія оновлень гри</div>
+        </li>
+        <li>
+          <div class="tutorial-icon">🔊</div>
+          <div><strong>Звук</strong> - регулювання гучності</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="tutorial-nav">
+    <button class="tutorial-btn" id="prevPageBtn" disabled>← Попередня</button>
+    <button class="tutorial-btn" id="nextPageBtn">Наступна →</button>
+  </div>
+  <button class="back-btn" id="tutorialBackBtn">Назад</button>
+</div>
+
+<!-- Аудіо елементи -->
+<audio id="bgMusic" loop>
+  <source src="60_Second-2020-10-27_-_Presents_On_Christmas_Morning_-_www.FesliyanStudios.com_Steve_Oxen.mp3" type="audio/mpeg">
+  Ваш браузер не підтримує аудіо елемент.
+</audio>
+
+<audio id="menuMusic" loop>
+  <source src="ddee4520b97a4e1.mp3" type="audio/mpeg">
+  Ваш браузер не підтримує аудіо елемент.
+</audio>
+
+<audio id="gameOverSound">
+  <source src="6dc2a2af3ffb679.mp3" type="audio/mpeg">
+  Ваш браузер не підтримує аудіо елемент.
+</audio>
+
+<audio id="bossMusic">
+  <source src="airixis-crocodile.mp3" type="audio/mpeg">
+  Ваш браузер не підтримує аудіо елемент.
+</audio>
+
+<audio id="clickSound">
+  <source src="20af166b0a13e92.mp3" type="audio/mpeg">
+  Ваш браузер не підтримує аудіо елемент.
+</audio>
+
+<!-- Контейнер для частинок (висока графіка) -->
+<div class="particles" id="particlesContainer"></div>
+
+<!-- Решта елементів гри -->
+<div id="hpBar"><span id="hpBarText">❤️ HP: <span id="hpValue">1</span></span></div>
+
+<div class="top-buttons">
+  <button class="top-btn" id="achBtn">🏆</button>
+  <button class="top-btn" id="updBtn">📋</button>
+  <button class="top-btn" id="soundBtn">🔊</button>
+</div>
+<div id="achPopups"></div>
+<div id="bonusTimer"></div>
+
+<!-- Модальне вікно досягнень (замість очівок) -->
+<div id="achModal" class="modal">
+  <span class="modal-close" id="achClose">✖</span>
+  <h3>🏆 Досягнення</h3>
+  <div id="achList"></div>
+</div>
+
+<div id="updModal" class="modal">
+  <span class="modal-close" id="updClose">✖</span>
+  <h3>Список оновлень</h3>
+  <div id="updList"></div>
+</div>
+
+<!-- Новий екран поразки -->
+<div id="gameOverModal">
+  <div class="game-over-title">Ви програли!</div>
+  <div class="game-over-stats">
+    <div class="stat-item">
+      <span class="stat-label">Максимальна кількість балів:</span>
+      <span class="stat-value" id="statMaxScore">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Переможено босів:</span>
+      <span class="stat-value" id="statBossesDefeated">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Отримано досягнень:</span>
+      <span class="stat-value" id="statAchievements">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Куплено покращень:</span>
+      <span class="stat-value" id="statUpgrades">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Час гри:</span>
+      <span class="stat-value" id="statPlayTime">0 хв</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Рівень оленів:</span>
+      <span class="stat-value" id="statDeerLevel">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Рівень ялинок:</span>
+      <span class="stat-value" id="statTreeLevel">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Рівень гірлянд:</span>
+      <span class="stat-value" id="statGarlandLevel">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Рівень іграшок:</span>
+      <span class="stat-value" id="statToysLevel">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Загальний множник:</span>
+      <span class="stat-value" id="statTotalMultiplier">1x</span>
+    </div>
+  </div>
+  <button id="restartButton">Грати знову</button>
+</div>
+
+<h1>🎄 Новорічний клікер 3.0 – Покращена адаптивність та графіка 🎄</h1>
+
+<div id="gameArea">
+  <div id="scoreBoard">💰 Балів: <span id="score">0</span></div>
+  <div id="bossPanel">
+    <div>🎅 Санта <span id="bossTimer">60</span>с</div>
+    <div id="bossHPbar"><div id="bossHPfill"></div></div>
+    <div id="bossHPtext">HP: <span id="bossHP">0</span>/<span id="bossHPmax">0</span></div>
+  </div>
+  <button id="mainButton">Клацни мене!</button>
+</div>
+
+<div id="shop"></div>
+<div class="snow" id="snow"></div>
+
+<div id="bossTab">📜 Боси</div>
+<div id="bossMenu">
+  <h3>Бос-апгрейди</h3>
+  <div id="bossUpgrades"></div>
+  <button id="callSantaBtn">Покликати поточного боса</button>
+  <button id="closeBossMenuBtn">Закрити</button>
+</div>
+
+<script>
+// ========== ГЛОБАЛЬНІ ЗМІННІ ТА ІНІЦІАЛІЗАЦІЯ ==========
+let graphicsLevel = 'medium';
+let snowInterval = null;
+let snowflakesCount = 0;
+let currentPage = 0;
+
+// Аудіо змінні
+let soundEnabled = true;
+let masterVolume = 0.5;
+let musicVolume = 0.5;
+let sfxVolume = 0.7;
+let gameOverSoundPlayed = false;
+
+// Аудіо елементи
+const audioElements = {
+  bgMusic: document.getElementById('bgMusic'),
+  menuMusic: document.getElementById('menuMusic'),
+  gameOverSound: document.getElementById('gameOverSound'),
+  bossMusic: document.getElementById('bossMusic'),
+  clickSound: document.getElementById('clickSound')
+};
+
+// Функції для керування аудіо 
+function updateAudioVolumes() {
+  if (!soundEnabled) {
+    Object.values(audioElements).forEach(audio => {
+      audio.volume = 0;
     });
+    return;
+  }
+  
+  audioElements.bgMusic.volume = masterVolume * musicVolume;
+  audioElements.menuMusic.volume = masterVolume * musicVolume;
+  audioElements.bossMusic.volume = masterVolume * musicVolume;
+  audioElements.gameOverSound.volume = masterVolume * sfxVolume;
+  audioElements.clickSound.volume = masterVolume * sfxVolume;
+}
 
-    let cart=[], currentCat='pizza', searchStr='';
+function playAudio(audioName) {
+  if (!soundEnabled) return;
+  
+  const audio = audioElements[audioName];
+  if (audio) {
+    updateAudioVolumes();
+    audio.currentTime = 0;
+    audio.play().catch(e => console.log('Аудіо помилка:', e));
+  }
+}
 
-    /* ---------- FUNCTIONS ---------- */
-    function render(){
-      const g=document.getElementById('menuGrid');
-      g.innerHTML='';
-      let list=menuData[currentCat]||[];
-      if(searchStr) list=list.filter(it=>it.name.toLowerCase().includes(searchStr));
-      list.forEach((it,i)=>{
-        const qty=getQty(it.name);
-        const c=document.createElement('article'); 
-        c.className='card'; 
-        c.style.animationDelay = i*100 + 'ms';
-        c.innerHTML=
-          '<img src="' + it.img + '" alt="' + it.name + '" loading="lazy">' +
-          '<div class="card-body">' +
-            '<h3 class="card-title">' + it.name + '</h3>' +
-            '<p class="card-price">' + it.price + ' грн ' + (it.promo?'<span style="color:#fff">акція</span>':'') + '</p>' +
-            '<div class="qty-row">' +
-              '<button class="qty-btn" onclick="changeQty(\'' + it.name + '\',' + it.price + ',-1)">-</button>' +
-              '<span class="qty-val">' + qty + '</span>' +
-              '<button class="qty-btn" onclick="changeQty(\'' + it.name + '\',' + it.price + ',1)">+</button>' +
-            '</div>' +
-          '</div>';
-        g.appendChild(c);
-      });
+function playAudioOnce(audioName) {
+  if (!soundEnabled) return;
+  
+  const audio = audioElements[audioName];
+  if (audio) {
+    updateAudioVolumes();
+    audio.currentTime = 0;
+    audio.play().catch(e => console.log('Аудіо помилка:', e));
+    
+    if (audioName === 'gameOverSound') {
+      gameOverSoundPlayed = true;
     }
-    
-    function getQty(name){return cart.find(i=>i.name===name)?.qty||0}
-    
-    function changeQty(name,price,delta){
-      const item=cart.find(i=>i.name===name);
-      if(!item){if(delta>0) cart.push({name,price,qty:delta});}
-      else{item.qty=Math.max(0,item.qty+delta);if(item.qty===0) cart=cart.filter(i=>i.name!==name);}
-      localStorage.setItem('kisso-cart',JSON.stringify(cart));
-      document.getElementById('count').textContent=cart.reduce((s,i)=>s+i.qty,0);
-      render(); 
-      if(document.getElementById('cartModal').classList.contains('open')) updateCart();
-    }
-    
-    function toggleNav(){
-      const nav=document.getElementById('main-nav');
-      nav.classList.toggle('open');
-    }
-    
-    function toggleCart(){
-      const modal=document.getElementById('cartModal');
-      modal.classList.toggle('open');
-      if(modal.classList.contains('open')) updateCart();
-    }
-    
-    function updateCart(){
-      const list=document.getElementById('cartItems');
-      list.innerHTML='';
-      if(!cart.length){list.innerHTML='<p style="text-align:center">Кошик порожній</p>';}
-cart.forEach(it=>{
-        const div=document.createElement('div'); 
-        div.className='cart-item';
-        div.innerHTML=
-          '<span>' + it.name + '</span>' +
-          '<div class="qty-row">' +
-            '<button class="qty-btn" onclick="changeQty(\'' + it.name + '\',' + it.price + ',-1)">-</button>' +
-            '<span>' + it.qty + '</span>' +
-            '<button class="qty-btn" onclick="changeQty(\'' + it.name + '\',' + it.price + ',1)">+</button>' +
-          '</div>' +
-          '<span>' + (it.price*it.qty) + ' грн</span>';
-        list.appendChild(div);
-      });
-      document.getElementById('cartTotal').textContent=cart.reduce((s,i)=>s+i.price*i.qty,0);
-    }
-    
-    function toggleFields(sel){
-      const isCafe=sel.value==='cafe';
-      const nameField = document.getElementById('fieldName');
-      const phoneField = document.getElementById('fieldPhone');
-      const addrField = document.getElementById('fieldAddr');
-      const tableRow = document.getElementById('tableRow');
-      
-      if(isCafe){
-        addrField.style.display = 'none';
-        addrField.required = false;
-        tableRow.style.display = 'block';
-        document.getElementById('selectTable').required = true;
-      } else {
-        addrField.style.display = 'block';
-        addrField.required = true;
-        tableRow.style.display = 'none';
-        document.getElementById('selectTable').required = false;
+  }
+}
+
+function stopAudio(audioName) {
+  const audio = audioElements[audioName];
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+}
+
+function stopAllAudio() {
+  Object.values(audioElements).forEach(audio => {
+    audio.pause();
+    audio.currentTime = 0;
+  });
+}
+
+// ========== ФУНКЦІЇ ДЛЯ КЕРУВАННЯ МЕНЮ ==========
+function initializeMenuHandlers() {
+  console.log('Ініціалізація обробників меню...');
+  
+  // Головне меню
+  const mainMenu = document.getElementById('mainMenu');
+  const startGameBtn = document.getElementById('startGameBtn');
+  const settingsBtn = document.getElementById('settingsBtn');
+  const tutorialBtn = document.getElementById('tutorialBtn');
+  
+  // Налаштування
+  const settingsMenu = document.getElementById('settingsMenu');
+  const settingsBackBtn = document.getElementById('settingsBackBtn');
+  const graphicsOptions = document.querySelectorAll('.graphics-option');
+  
+  // Вкладки налаштувань
+  const settingsTabs = document.querySelectorAll('.settings-tab');
+  const tabPanes = document.querySelectorAll('.tab-pane');
+  
+  // Посібник
+  const tutorialMenu = document.getElementById('tutorialMenu');
+  const tutorialBackBtn = document.getElementById('tutorialBackBtn');
+  const prevPageBtn = document.getElementById('prevPageBtn');
+  const nextPageBtn = document.getElementById('nextPageBtn');
+  const tutorialPages = document.querySelectorAll('.tutorial-page');
+  
+  // Кнопка звуку
+  const soundBtn = document.getElementById('soundBtn');
+  
+  // Кнопка в посібнику
+  const tutorialMainButton = document.getElementById('tutorialMainButton');
+  
+  // Кнопки елементів в посібнику
+  const tutorialElementBtns = document.querySelectorAll('.tutorial-element-btn');
+  
+  // Обробники для головного меню
+  if (startGameBtn) {
+    startGameBtn.addEventListener('click', function() {
+      console.log('Почати гру натиснуто');
+      mainMenu.classList.add('hidden');
+      applyGraphicsSettings(graphicsLevel);
+      stopAudio('menuMusic');
+      playAudio('bgMusic');
+      gameOverSoundPlayed = false;
+      initializeGame();
+    });
+  }
+
+  if (settingsBtn) {
+    settingsBtn.addEventListener('click', function() {
+      console.log('Налаштування натиснуто');
+      settingsMenu.style.display = 'flex';
+      playAudio('menuMusic');
+    });
+  }
+
+  if (tutorialBtn) {
+    tutorialBtn.addEventListener('click', function() {
+      console.log('Посібник натиснуто');
+      tutorialMenu.style.display = 'flex';
+      currentPage = 0;
+      updateTutorialPages();
+      playAudio('menuMusic');
+    });
+  }
+
+  // Обробники для меню налаштувань
+  if (settingsBackBtn) {
+    settingsBackBtn.addEventListener('click', function() {
+      settingsMenu.style.display = 'none';
+      settingsTabs.forEach(tab => tab.classList.remove('active'));
+      tabPanes.forEach(pane => pane.classList.remove('active'));
+      stopAudio('menuMusic');
+      if (mainMenu.classList.contains('hidden')) {
+        playAudio('bgMusic');
       }
+    });
+  }
+
+  // Обробники для вкладок налаштувань
+  settingsTabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      const tabId = this.dataset.tab;
+      const isActive = this.classList.contains('active');
       
-      // Створюємо опції для столиків, якщо ще не створені
-      if(isCafe && !document.getElementById('selectTable').children.length){
-        const s=document.getElementById('selectTable');
-        for(let i=1;i<=30;i++){
-          const o=document.createElement('option');
-          o.value=i;
-          o.textContent=i;
-          s.appendChild(o);
+      settingsTabs.forEach(t => t.classList.remove('active'));
+      tabPanes.forEach(p => p.classList.remove('active'));
+      
+      if (!isActive) {
+        this.classList.add('active');
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+      }
+    });
+  });
+
+  graphicsOptions.forEach(option => {
+    option.addEventListener('click', function() {
+      const level = this.dataset.level;
+      console.log('Обрано рівень графіки:', level);
+      
+      graphicsOptions.forEach(opt => opt.classList.remove('selected'));
+      this.classList.add('selected');
+      
+      graphicsLevel = level;
+      applyGraphicsSettings(level);
+    });
+  });
+
+  // Обробники для посібника
+  if (tutorialBackBtn) {
+    tutorialBackBtn.addEventListener('click', function() {
+      tutorialMenu.style.display = 'none';
+      stopAudio('menuMusic');
+      if (mainMenu.classList.contains('hidden')) {
+        playAudio('bgMusic');
+      }
+    });
+  }
+
+  if (prevPageBtn) {
+    prevPageBtn.addEventListener('click', function() {
+      if (currentPage > 0) {
+        currentPage--;
+        updateTutorialPages();
+      }
+    });
+  }
+
+  if (nextPageBtn) {
+    nextPageBtn.addEventListener('click', function() {
+      if (currentPage < tutorialPages.length - 1) {
+        currentPage++;
+        updateTutorialPages();
+      }
+    });
+  }
+
+  // Обробник кнопки в посібнику
+  if (tutorialMainButton) {
+    tutorialMainButton.addEventListener('click', function() {
+      createSnowflake(this.offsetLeft + this.offsetWidth/2, this.offsetTop + 20);
+      playAudio('clickSound');
+      
+      this.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        this.style.transform = '';
+      }, 100);
+    });
+  }
+
+  // Обробники для кнопок елементів в посібнику
+  tutorialElementBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      playAudio('clickSound');
+      this.style.transform = 'scale(0.9)';
+      setTimeout(() => {
+        this.style.transform = '';
+      }, 100);
+    });
+  });
+
+  // Обробник кнопки звуку
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function() {
+      soundEnabled = !soundEnabled;
+      this.textContent = soundEnabled ? '🔊' : '🔇';
+      updateAudioVolumes();
+      
+      if (!soundEnabled) {
+        stopAllAudio();
+      } else {
+        if (settingsMenu.style.display === 'flex' || tutorialMenu.style.display === 'flex') {
+          playAudio('menuMusic');
+        } else if (mainMenu.classList.contains('hidden')) {
+          playAudio('bgMusic');
+        } else {
+          playAudio('menuMusic');
         }
       }
-    }
+    });
+  }
 
-    /* Telegram-відправка */
-    async function sendToTelegram(orderNo, total, formData){
-      const token   = '8383546914:AAHDOJNxVqYfw3njRE6rczn5THyaX-G0w-M';  // <-- замініть
-      const chat_id = '2026196111';    // <-- замініть
-      
-      // Формуємо текст повідомлення
-      let text = '🍕 Нове замовлення №' + orderNo + '\n';
-      text += '💰 ' + total + ' грн\n';
-      text += '👤 ' + formData.get('name') + ' | ' + formData.get('phone') + '\n';
-      
-      if(formData.get('deliveryType')==='cafe'){
-        text += '🍽️ У кафе, стіл ' + formData.get('table');
+  // Обробники гучності
+  const masterSlider = document.getElementById('masterVolume');
+  const musicSlider = document.getElementById('musicVolume');
+  const sfxSlider = document.getElementById('sfxVolume');
+
+  if (masterSlider) {
+    masterSlider.addEventListener('input', function() {
+      masterVolume = this.value / 100;
+      updateAudioVolumes();
+    });
+  }
+
+  if (musicSlider) {
+    musicSlider.addEventListener('input', function() {
+      musicVolume = this.value / 100;
+      updateAudioVolumes();
+    });
+  }
+
+  if (sfxSlider) {
+    sfxSlider.addEventListener('input', function() {
+      sfxVolume = this.value / 100;
+      updateAudioVolumes();
+    });
+  }
+
+  // Функція для оновлення сторінок посібника
+  function updateTutorialPages() {
+    tutorialPages.forEach((page, index) => {
+      if (index === currentPage) {
+        page.classList.add('active');
       } else {
-        text += '🚗 Доставка: ' + formData.get('address');
+        page.classList.remove('active');
       }
-      
-      text += '\n\nЗамовлення:\n';
-      cart.forEach(item => {
-        text += '• ' + item.name + ' x' + item.qty + ' - ' + (item.price * item.qty) + ' грн\n';
-      });
-      
-      try {
-        const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({chat_id, text})
-        });
-        
-        if(!response.ok) {
-          throw new Error('Помилка відправки в Telegram');
-        }
-        
-        return true;
-      } catch (error) {
-        console.error('Помилка:', error);
-        return false;
-      }
+    });
+    
+    if (prevPageBtn) prevPageBtn.disabled = currentPage === 0;
+    if (nextPageBtn) nextPageBtn.disabled = currentPage === tutorialPages.length - 1;
+  }
+  
+  applyGraphicsSettings('medium');
+  
+ 
+if (!mainMenu.classList.contains('hidden')) {
+    playAudio('menuMusic');
+    if (!mainMenu.classList.contains('hidden')) {
+  playAudio('menuMusic');
+}
+  }
+}
+
+
+
+
+// ========== ПОЛІПШЕНІ ФУНКЦІЇ ДЛЯ КЕРУВАННЯ ГРАФІКОЮ (ВЕРСІЯ 3.0) ==========
+function applyGraphicsSettings(level) {
+  graphicsLevel = level;
+  console.log('Застосовуємо графіку рівня:', level);
+  
+  document.body.classList.remove('graphics-low', 'graphics-medium', 'graphics-high');
+  document.body.classList.add(`graphics-${level}`);
+  
+  switch(level) {
+    case 'low':
+      setLowGraphics();
+      break;
+    case 'medium':
+      setMediumGraphics();
+      break;
+    case 'high':
+      setHighGraphics();
+      break;
+  }
+  
+  // Оновлюємо гірлянди після зміни графіки
+  renderGarland();
+}
+
+// Функція для розрахунку кількості гірляндних лампочок
+function calculateGarlandCount() {
+  const screenWidth = window.innerWidth;
+  const screenHeight = window.innerHeight;
+  
+  // Для верхньої та нижньої гірлянд
+  const horizontalCount = Math.ceil(screenWidth / 36); // 36px на лампочку з проміжком
+  
+  // Для бокових гірлянд
+  const verticalCount = Math.ceil((screenHeight - 100) / 36); // Враховуємо верхню панель
+  
+  return {
+    horizontal: Math.max(10, horizontalCount),
+    vertical: Math.max(8, verticalCount)
+  };
+}
+
+function createParticle() {
+  if (graphicsLevel !== 'high') return;
+  
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+  particle.style.left = Math.random() * 100 + 'vw';
+  particle.style.width = particle.style.height = (Math.random() * 3 + 2) + 'px';
+  particle.style.background = `rgba(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255}, 0.6)`;
+  particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+  particle.style.animationDelay = Math.random() * 5 + 's';
+  
+  document.getElementById('particlesContainer').appendChild(particle);
+  
+  setTimeout(() => {
+    if (particle.parentNode) {
+      particle.remove();
+    }
+  }, 15000);
+}
+
+function setLowGraphics() {
+  console.log('Встановлення низької графіки');
+  
+  if (snowInterval) {
+    clearInterval(snowInterval);
+    snowInterval = null;
+  }
+  
+  const snowContainer = document.getElementById('snow');
+  if (snowContainer) snowContainer.innerHTML = '';
+  
+  snowInterval = setInterval(() => {
+    if (document.querySelectorAll('.snowflake').length < 5) {
+      createSnowflake();
+    }
+  }, 800);
+  
+  document.querySelectorAll('.garland-led').forEach(led => {
+    led.style.animation = 'none';
+  });
+  
+  document.querySelectorAll('.toy').forEach(toy => toy.remove());
+  document.querySelectorAll('.deer, .tree').forEach(el => {
+    el.style.animation = 'none';
+  });
+  
+  const mainButton = document.getElementById('mainButton');
+  if (mainButton) {
+    mainButton.style.animation = 'none';
+  }
+  
+  document.getElementById('particlesContainer').innerHTML = '';
+}
+
+function setMediumGraphics() {
+  console.log('Встановлення середньої графіки');
+  
+  if (snowInterval) {
+    clearInterval(snowInterval);
+    snowInterval = null;
+  }
+  
+  const snowContainer = document.getElementById('snow');
+  if (snowContainer) snowContainer.innerHTML = '';
+  
+  snowInterval = setInterval(() => {
+    if (document.querySelectorAll('.snowflake').length < 20) {
+      createSnowflake();
+    }
+  }, 400);
+  
+  document.querySelectorAll('.garland-led').forEach(led => {
+    led.style.animation = 'garlandColorShift 3s infinite alternate';
+  });
+  
+  document.querySelectorAll('.toy').forEach(toy => toy.remove());
+  if (toysLevel > 0) {
+    spawnToys();
+  }
+  
+  document.querySelectorAll('.deer, .tree').forEach(el => {
+    el.style.animation = 'appear 0.3s';
+  });
+  
+  document.getElementById('particlesContainer').innerHTML = '';
+}
+
+function setHighGraphics() {
+  console.log('Встановлення високої графіки');
+  
+  if (snowInterval) {
+    clearInterval(snowInterval);
+    snowInterval = null;
+  }
+  
+  const snowContainer = document.getElementById('snow');
+  if (snowContainer) snowContainer.innerHTML = '';
+  
+  snowInterval = setInterval(() => {
+    if (document.querySelectorAll('.snowflake').length < 50) {
+      createSnowflake();
+    }
+  }, 150);
+  
+  document.querySelectorAll('.garland-led').forEach(led => {
+    led.style.animation = 'garlandColorShift 3s infinite alternate';
+  });
+  
+  document.querySelectorAll('.toy').forEach(toy => toy.remove());
+  if (toysLevel > 0) {
+    spawnToys();
+  }
+  
+  document.querySelectorAll('.deer, .tree').forEach(el => {
+    el.style.animation = 'appear 0.3s';
+  });
+  
+  document.getElementById('particlesContainer').innerHTML = '';
+  setInterval(() => {
+    if (document.querySelectorAll('.particle').length < 30) {
+      createParticle();
+    }
+  }, 300);
+}
+
+// ========== ІНШІ ФУНКЦІЇ ГРИ ==========
+
+function initializeGame() {
+  console.log('Ініціалізація гри...');
+  updateScore();
+  renderShop();
+  renderGarland();
+}
+
+/* ---------- HP ---------- */
+let playerLives = 1;
+const hpBar = document.getElementById('hpBar');
+const hpValue = document.getElementById('hpValue');
+let hpBarTimeout = null;
+
+function showHPBar(){
+  hpBar.classList.add('show');
+  hpValue.textContent = playerLives;
+  if(hpBarTimeout) clearTimeout(hpBarTimeout);
+  hpBarTimeout = setTimeout(()=>hpBar.classList.remove('show'),2000);
+}
+
+function changeHP(delta){
+  playerLives += delta;
+  if(playerLives < 0) playerLives = 0;
+  showHPBar();
+}
+
+/* ---------- BASE ---------- */
+let score = 0, perClick = 1, perSecond = 0, deerValue = 5, deerLevel = 0, deerInterval = null;
+let globalBonus = 0, giftMultiplier = 1.0, giftLevel = 0, multiplier = 1, garlandBonus = 0;
+let treeLevel = 0, treeValue = 500, treeInterval = null, treeUnlockedFromGift = false;
+let bombInterval = null;
+let maxScore = 0;
+
+/* ---------- BOSSES ---------- */
+const BOSS_DATA = [
+  {id:0, name:'Санта',      emoji:'🎅', hp:100,               call:1_000,  reward:500},
+  {id:1, name:'Сніговик',   emoji:'⛄', hp:100_000,           call:100_000, reward:50_000},
+  {id:2, name:'Снігуронька',emoji:'👸', hp:1_000_000,        call:1_000_000, reward:500_000},
+  {id:3, name:'Миколай',    emoji:'🧙', hp:1_000_000_000,    call:1_000_000_000, reward:1_000_000_000},
+  {id:4, name:'Тріо-Фінал', emoji:'🎅⛄👸🧙',hp:3_000_000_000_000,call:1_000_000_000_000, reward:1_000_000_000_000}
+];
+let bossId = 0, bossActive = false, bossHP = 0, bossHPmax = 0, bossTimer = 60, bossInterval = null;
+let bossClickDamage = 1, bossWins = 0, tenXTimer = 0;
+let bossDmgLevel = 0, bossHpLevel = 0;
+let activeBonuses = [], sessionStart = Date.now();
+
+/* ---------- ACHIEVEMENTS (ДОСЯГНЕННЯ) ---------- */
+const achievements = [
+  {id:'first100',icon:'🐣',title:'Перша копійка',desc:'А шо, можна клікати?',check:()=>score>=100,reward:100},
+  {id:'first1k',icon:'🧨',title:'Клік-терорист',desc:'Ти вже ламаєш мишку',check:()=>score>=1000,reward:1000},
+  {id:'first100k',icon:'🦌',title:'Олень-інвестор',desc:'Балів більше, ніж у Діда',check:()=>score>=100000,reward:10000},
+  {id:'first1m',icon:'🎁',title:'Мільйон під ялинку',desc:'Дід уже просить рахунок',check:()=>score>=1000000,reward:100000},
+  {id:'first100m',icon:'🚀',title:'100 мільйонів!',desc:'Це вже космос',check:()=>score>=100000000,reward:1000000},
+  {id:'first1b',icon:'💰',title:'Мільярд!',desc:'Ти купив усі ялинки світу',check:()=>score>=1000000000,reward:10000000},
+  {id:'first1t',icon:'🌌',title:'Трильйон!',desc:'Дід пише заповіт на тебе',check:()=>score>=1000000000000,reward:100000000},
+  {id:'firstWin',icon:'🎅',title:'Санта-переможець',desc:'Тепер ти – Дід',check:()=>bossWins>=1,reward:1000},
+  {id:'firstBuy',icon:'🔧',title:'Перша прокачка',desc:'Ап, і воно працює!',check:()=>totalUpgrades>=1,reward:1},
+  {id:'treeMag',icon:'🌲',title:'Ялинковий магнат',desc:'Запустив ялинковий бізнес',check:()=>treeLevel>=1,reward:5000},
+  {id:'level10any',icon:'🔟',title:'Десятий рівень!',desc:'Хтось тут серйозно прокачався!',check:()=>checkAnyLevel10(),reward:10000},
+  {id:'5min',icon:'⏳',title:'5 хвилин у грі',desc:'Вже звикли?',check:()=>minInGame()>=5,reward:2000},
+  {id:'10min',icon:'⌛',title:'10 хвилин у грі',desc:'Час кави!',check:()=>minInGame()>=10,reward:5000},
+  {id:'60min',icon:'🕐',title:'Година у грі',desc:'Це вже серйозно',check:()=>minInGame()>=60,reward:20000},
+  {id:'snowKill',icon:'⛄',title:'Сніговик знищений',desc:'Розтанув назавжди',check:()=>bossKills[1]>=1,reward:10000},
+  {id:'snegKill',icon:'👸',title:'Снігуронька знищена',desc:'Більше не співає',check:()=>bossKills[2]>=1,reward:100000},
+  {id:'mikolajKill',icon:'🧙',title:'Миколай знищений',desc:'Подарунків не буде',check:()=>bossKills[3]>=1,reward:1000000},
+  {id:'trioKill',icon:'🎅⛄👸🧙',title:'квадро-Фінал пройдено',desc:'Усі разом – і ніхто не витримав',check:()=>bossKills[4]>=1,reward:10000000},
+  {id:'designBuy',icon:'🎨',title:'Дизайнерський штик',desc:'Куплено перший дизайнерський апгрейд',check:()=>garlandLevel>=1||toysLevel>=1,reward:100}
+];
+let unlockedAchievements = new Set(), totalUpgrades = 0, bossKills = [0,0,0,0,0];
+
+/* ---------- UPDATES ---------- */
+const updates = [
+  {ver:'3.0',desc:'Покращена адаптивність: гірлянди заповнюють весь екран, оновлені стилі для всіх розмірів екранів'},
+  {ver:'2.23',desc:'Покращені вкладки налаштувань, звук програшу тільки один раз, музика в усіх меню'},
+  {ver:'2.22a4',desc:'Додано аудіо систему з регулюванням гучності та покращені графічні ефекти для високої графіки'},
+  {ver:'2.22a3',desc:'Виправлення значень апгрейдів, сповіщення про бонус іграшок, правильна робота гірлянд'},
+  {ver:'2.22a2',desc:'Виправлення гірлянд та статистики: гірлянди тепер правильно множать всю економіку, статистику можна гортати'},
+  {ver:'2.22',desc:'Додано екран поразки зі статистикою та кнопкою перезапуску'},
+  {ver:'2.21a3',desc:'Виправлення: HP боса на верхньому плані, олені не спавляться при ресеті, одна очівка за Санту, нова очівка за дизайн'},
+  {ver:'2.21a2',desc:'Іграшки тепер на задньому фоні, не видно за панелями та іншими елементами'},
+  {ver:'2.21',desc:'Іграшки на задньому фоні, переливаються гірлянди, подарунки тільки в ігровому полі'},
+  {ver:'2.20a3',desc:'Нові іграшки, статичні подарунки, гірлянди по боках екрана'},
+  {ver:'2.20a2',desc:'SVG-гірлянда з Flaticon, синій заголовок, 0 рівень, фікс 3-го рівня'},
+  {ver:'2.20a1',desc:'Фікс анімацій, смерть у бою = без нагороди'},
+  {ver:'2.19',desc:'Старт із 1 HP – одразу видно лічильник життів'},
+  {ver:'2.18',desc:'Перевірка HP раз на секунду – смерть лише при 0'},
+  {ver:'2.17',desc:'Миттєва смерть при 0 HP (від боса, бомби, будь-що)'},
+  {ver:'2.16',desc:'Бомби після 1000 балів – клік = -1 HP'},
+  {ver:'2.15',desc:'Фікс відображення українського тексту + UI ялинки'},
+  {ver:'2.14',desc:'Оновлено нагороди за босів: 1к/10к/1м/1млрд/1трлн'},
+  {ver:'2.13',desc:'Нові очівки, нагороди за кожне, анімації, 30 % ялинка'},
+  {ver:'2.12',desc:'Лічильник HP у лівому верхньому куті, зявляється при зміні'},
+  {ver:'2.11',desc:'Урон ×5, ялинка випадає ТІЛЬКИ з подарунка, ціна ×10'},
+  {ver:'2.10',desc:'Урон ×6, ялинка-апгрейд, дерева дають 500 балів'},
+  {ver:'2.9',desc:'Урон ×3 при прокачці, подарунок-попап з іконкою та шансом'},
+  {ver:'2.8',desc:'Фікс таймера босів, ефекти подарунків 10с'},
+  {ver:'2.7',desc:'5 босів: Санта, Сніговик, Снігуронька, Миколай, Тріо-Фінал'},
+  {ver:'2.6',desc:'Список оновлень + вікна очівок'},
+  {ver:'2.5',desc:'Система очівок – жартівливі досягнення'},
+  {ver:'2.4',desc:'Гірлянда тепер +10 до бази'},
+  {ver:'2.3',desc:'Виправлено логіку перемоги/поразки'},
+  {ver:'2.2',desc:'Бос-Санта – перший бій'},
+  {ver:'2.1',desc:'Подарунки – випадкові бусти'},
+  {ver:'2.0',desc:'Додано оленів – автоклікери'},
+  {ver:'1.5',desc:'Коригування помилок та оптимізація'},
+  {ver:'1.0',desc:'Перший реліз – клік, магазин, сніг'}
+];
+
+/* ---------- ELEMENTS ---------- */
+const scoreEl = document.getElementById('score');
+const mainBtn = document.getElementById('mainButton');
+const gameArea = document.getElementById('gameArea');
+const shop = document.getElementById('shop');
+const bossPanel = document.getElementById('bossPanel');
+const bossTimerEl = document.getElementById('bossTimer');
+const bossHPEl = document.getElementById('bossHP');
+const bossHPmaxEl = document.getElementById('bossHPmax');
+const bossHPfill = document.getElementById('bossHPfill');
+const bossTab = document.getElementById('bossTab');
+const bossMenu = document.getElementById('bossMenu');
+const bossUpgrades = document.getElementById('bossUpgrades');
+const achBtn = document.getElementById('achBtn');
+const achModal = document.getElementById('achModal');
+const achClose = document.getElementById('achClose');
+const achList = document.getElementById('achList');
+const achPopups = document.getElementById('achPopups');
+const updBtn = document.getElementById('updBtn');
+const updModal = document.getElementById('updModal');
+const updClose = document.getElementById('updClose');
+const updList = document.getElementById('updList');
+const bonusTimer = document.getElementById('bonusTimer');
+
+// Елементи екрана поразки
+const gameOverModal = document.getElementById('gameOverModal');
+const statMaxScore = document.getElementById('statMaxScore');
+const statBossesDefeated = document.getElementById('statBossesDefeated');
+const statAchievements = document.getElementById('statAchievements');
+const statUpgrades = document.getElementById('statUpgrades');
+const statPlayTime = document.getElementById('statPlayTime');
+const statDeerLevel = document.getElementById('statDeerLevel');
+const statTreeLevel = document.getElementById('statTreeLevel');
+const statGarlandLevel = document.getElementById('statGarlandLevel');
+const statToysLevel = document.getElementById('statToysLevel');
+const statTotalMultiplier = document.getElementById('statTotalMultiplier');
+const restartButton = document.getElementById('restartButton');
+
+/* ---------- MODALS ---------- */
+if (achBtn && achModal && achClose) {
+  achBtn.onclick = () => { renderAchList(); achModal.classList.remove('hide'); achModal.classList.add('show'); };
+  achClose.onclick = () => { achModal.classList.add('hide'); setTimeout(()=>achModal.classList.remove('show'),400); };
+}
+
+if (updBtn && updModal && updClose) {
+  updBtn.onclick = () => { renderUpdList(); updModal.classList.remove('hide'); updModal.classList.add('show'); };
+  updClose.onclick = () => { updModal.classList.add('hide'); setTimeout(()=>updModal.classList.remove('show'),400); };
+}
+
+// Обробник кнопки перезапуску
+if (restartButton) {
+  restartButton.onclick = () => {
+    gameOverModal.classList.remove('show');
+    resetAllProgress();
+  };
+}
+
+function renderUpdList(){
+  if (!updList) return;
+  updList.innerHTML = '';
+  updates.forEach(u=>{
+    const div = document.createElement('div');
+    div.className = 'update-item';
+    div.innerHTML = `<div class="update-ver">${u.ver}</div><div class="update-desc">${u.desc}</div>`;
+    updList.appendChild(div);
+  });
+}
+
+function renderAchList(){
+  if (!achList) return;
+  achList.innerHTML = '';
+  achievements.forEach(a=>{
+    const div = document.createElement('div');
+    div.className = 'ach-item';
+    div.innerHTML = `<span class="ach-icon">${a.icon}</span><div><div class="ach-title">${a.title}</div><div class="ach-desc">${a.desc}</div></div>`;
+    if(unlockedAchievements.has(a.id)) div.style.opacity = '1'; else div.style.opacity = '.4';
+    achList.appendChild(div);
+  });
+}
+
+function showAchievement(a, reward = 0){
+  const div = document.createElement('div');
+  div.className = 'ach-popup';
+  div.innerHTML = `<strong>${a.icon} ${a.title}</strong><br>${a.desc}` + (reward ? `<br>+${reward.toLocaleString()} балів!` : '');
+  if (achPopups) achPopups.appendChild(div);
+  if(reward) score += reward;
+  setTimeout(()=>div.remove(),5000);
+}
+
+function minInGame(){ return Math.floor((Date.now() - sessionStart) / 60000); }
+function checkAnyLevel10(){
+  return (window.autoLevel>=10)||(window.multiLevel>=10)||(window.deerLevel>=10)||(treeLevel>=10)||(giftLevel>=10)||(bossDmgLevel>=10)||(bossHpLevel>=10);
+}
+
+function updateScore(){
+  score = Math.floor(score);
+  if (scoreEl) scoreEl.textContent = score;
+  
+  if (score > maxScore) {
+    maxScore = score;
+  }
+  
+  renderShop();
+  checkBossCall();
+  checkAchievements();
+
+  if(score >= 1000 && !bombInterval) startBombs();
+  if(score <  1000 &&  bombInterval){ clearInterval(bombInterval); bombInterval=null; }
+}
+
+function checkAchievements(){
+  achievements.forEach(a=>{
+    if(!unlockedAchievements.has(a.id) && a.check()){
+      unlockedAchievements.add(a.id);
+      showAchievement(a, a.reward || 0);
+    }
+  });
+}
+
+function getTotalMultiplier() {
+  return multiplier * giftMultiplier * Math.pow(2, garlandLevel);
+}
+
+if (mainBtn) {
+  mainBtn.addEventListener('click',()=>{
+    let dmg = Math.floor(perClick * getTotalMultiplier());
+    if(tenXTimer>0) dmg*=10;
+    score += dmg;
+    updateScore();
+    createSnowflake(mainBtn.offsetLeft + mainBtn.offsetWidth/2, mainBtn.offsetTop + 20);
+    playAudio('clickSound');
+    if(bossActive) hitBoss();
+  });
+}
+
+function createSnowflake(x=null,y=null){
+  const s = document.createElement('div');
+  s.className = 'snowflake';
+  const size = Math.random()*5+3;
+  s.style.width = s.style.height = size+'px';
+  s.style.left = (x!==null? x : Math.random()*window.innerWidth)+'px';
+  s.style.animationDuration = (Math.random()*2+3)+'s';
+  if(y!==null) s.style.top = y+'px';
+  const snowContainer = document.getElementById('snow');
+  if (snowContainer) snowContainer.appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+}
+
+setInterval(()=>{
+  if(perSecond>0){
+    let add = Math.floor(perSecond * getTotalMultiplier());
+    if(tenXTimer>0) add*=10;
+    score += add;
+    updateScore();
+  }
+  if(tenXTimer>0){tenXTimer--; if(tenXTimer===0) multiplier/=10;}
+},1000);
+
+function renderShop(){
+  if (!shop) return;
+  shop.innerHTML='';
+  const simple = [
+    {id:'auto', name:'❄️ Автоклік', base:1, price:10, level:0, desc:'+1 бал/сек'},
+    {id:'multi',name:'🔥 Множник', base:1, price:15, level:0, desc:'+1 бал за клік'},
+    {id:'deer', name:'🦌 Олені',   base:5, price:50, level:0, desc:'олені дарують +5'}
+  ];
+  simple.forEach(up=>{
+    const lvl = (window[up.id+'Level']||0);
+    const price = Math.floor(up.price * Math.pow(5,lvl) - globalBonus);
+    const div = document.createElement('div');
+    div.className = 'upgrade' + (score<price?' disabled':'');
+    
+    let nextVal;
+    if (up.id === 'auto') {
+      nextVal = up.base * Math.pow(2,lvl);
+    } else if (up.id === 'multi') {
+      nextVal = up.base * Math.pow(2,lvl);
+    } else if (up.id === 'deer') {
+      nextVal = up.base * Math.pow(2,lvl);
+    } else {
+      nextVal = up.base * Math.pow(2,lvl);
     }
     
-    async function handleOrder(e){
-      e.preventDefault();
-      if(!cart.length){alert('Кошик порожній');return;}
-      
-      const formData = new FormData(e.target);
-      const orderNo=Math.random().toString(36).substr(2,6).toUpperCase();
-      const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
-      
-      // Валідація форми
-      if(formData.get('deliveryType') === 'delivery' && !formData.get('address')) {
-        alert('Будь ласка, вкажіть адресу доставки');
-        return;
-      }
-      
-      const success = await sendToTelegram(orderNo, total, formData);
-      
-      if(success) {
-        alert('✅ Замовлення №' + orderNo + ' прийнято!\n📞 +38 (066) 020-96-75 зателефонуємо найближчим часом.');
-cart=[];
-        localStorage.removeItem('kisso-cart');
-        document.getElementById('count').textContent=0;
-        document.getElementById('orderForm').reset();
-        render();
-        toggleCart();
-      } else {
-        alert('❌ Сталася помилка при відправці замовлення. Будь ласка, спробуйте ще раз або зателефонуйте нам.');
-      }
-    }
+    div.innerHTML = `
+      <h3>${up.name} (рів.${lvl+1})</h3>
+      <p>${up.desc.replace(/\d+/,nextVal)}</p>
+      <div class="price">${price} балів</div>
+    `;
+    div.onclick=()=>{ buySimple(up.id,up.base,price,lvl); totalUpgrades++; checkAchievements(); };
+    shop.appendChild(div);
+  });
 
-    /* плаваючі іконки */
-    const icons=['fa-pizza-slice','fa-burger','fa-glass-cheers','fa-cookie-bite','fa-coffee'];
-    const fi=document.getElementById('floatIcons');
-    for(let i=0;i<25;i++){
-const el=document.createElement('i');
-      el.className='fa-solid '+icons[i%icons.length];
-      el.style.left=Math.random()*100+'%';
-      el.style.animationDelay=Math.random()*20+'s';
-      el.style.animationDuration=(18+Math.random()*8)+'s';
-      fi.appendChild(el);
-    }
+  const garlandPrice = garlandLevel < 3 ? garlandPrices[garlandLevel] : 999999;
+  const gDiv = document.createElement('div');
+  gDiv.className = 'upgrade' + (score<garlandPrice?' disabled':'');
+  gDiv.innerHTML = `<h3>✨ Гірлянда (рів.${garlandLevel}/3)</h3><p>×2 до всієї економіки</p><div class="price">${garlandPrice} балів</div>`;
+  gDiv.onclick=()=>{ 
+    buyGarland(); 
+    totalUpgrades++; 
+    checkAchievements(); 
+  };
+  shop.appendChild(gDiv);
 
-    /* зірковий рейтинг */
-    function openRate(){
-      document.getElementById('starRating').style.display='block';
+  const giftPrice = Math.floor(100 * Math.pow(10,giftLevel));
+  const giDiv = document.createElement('div');
+  giDiv.className = 'upgrade' + (score<giftPrice?' disabled':'');
+  giDiv.innerHTML = `<h3>🎁 Подарунок</h3><p>Множник ×${(giftMultiplier+0.1).toFixed(1)}</p><div class="price">${giftPrice} балів</div>`;
+  giDiv.onclick=()=>{ buyGift(giftPrice); totalUpgrades++; checkAchievements(); };
+  shop.appendChild(giDiv);
+
+  if(treeUnlockedFromGift){
+    const treePrice = 300 * Math.pow(10,treeLevel);
+    const tDiv = document.createElement('div');
+    tDiv.className = 'upgrade tree-green' + (score<treePrice?' disabled':'');
+    tDiv.innerHTML = `<h3>🌲 Ялинка</h3><p>Дерева дають +${treeValue} балів</p><div class="price">${treePrice} балів</div>`;
+    tDiv.onclick=()=>{ buyTreeUpgrade(treePrice); totalUpgrades++; checkAchievements(); };
+    shop.appendChild(tDiv);
+  }
+
+  // Новий апгрейд "Іграшки"
+  const toysPrice = Math.floor(500 * Math.pow(3, toysLevel));
+  const toysDiv = document.createElement('div');
+  toysDiv.className = 'upgrade toys-upgrade' + (score<toysPrice?' disabled':'');
+  toysDiv.innerHTML = `<h3>🧸 Іграшки (рів.${toysLevel}/10)</h3><p>+10% до економіки/урону/удачі</p><div class="price">${toysPrice} балів</div>`;
+  toysDiv.onclick=()=>{ 
+    buyToysUpgrade(toysPrice); 
+    totalUpgrades++; 
+    checkAchievements(); 
+    playAudio('clickSound');
+  };
+  shop.appendChild(toysDiv);
+}
+
+function buySimple(id,base,price,lvl){
+  if(score<price) return;
+  score -= price;
+  window[id+'Level'] = lvl+1;
+  if(id==='auto') perSecond = base * Math.pow(2, window.autoLevel);
+  if(id==='multi') perClick = base * Math.pow(2, window.multiLevel);
+  if(id==='deer'){
+    deerLevel = lvl+1;
+    deerValue = base * Math.pow(2,deerLevel);
+    if(deerLevel > 0 && !deerInterval) startDeers();
+  }
+  playAudio('clickSound');
+  updateScore();
+}
+
+let garlandLevel = 0;
+const garlandPrices = [200, 2000, 20000];
+
+function buyGarland() {
+  if (garlandLevel >= 3) return;
+  const price = garlandPrices[garlandLevel];
+  if (score < price) return;
+  score -= price;
+  garlandLevel++;
+  playAudio('clickSound');
+  renderGarland();
+  updateScore();
+}
+
+// ПОЛІПШЕНА ФУНКЦІЯ ДЛЯ АДАПТИВНИХ ГІРЛЯНД
+function renderGarland() {
+  document.querySelectorAll('.garland-row').forEach(el => el.remove());
+  if (garlandLevel === 0) return;
+
+  const counts = calculateGarlandCount();
+  
+  // Верхня гірлянда
+  if (garlandLevel >= 1) {
+    const top = document.createElement('div');
+    top.className = 'garland-row garland-top';
+    for (let i = 0; i < counts.horizontal; i++) {
+      const led = document.createElement('div');
+      led.className = 'garland-led';
+      top.appendChild(led);
     }
+    document.body.appendChild(top);
+  }
+
+  // Нижня гірлянда
+  if (garlandLevel >= 2) {
+    const bottom = document.createElement('div');
+    bottom.className = 'garland-row garland-bottom';
+    for (let i = 0; i < counts.horizontal; i++) {
+      const led = document.createElement('div');
+      led.className = 'garland-led';
+      bottom.appendChild(led);
+    }
+    document.body.appendChild(bottom);
+  }
+
+  // Бічні гірлянди
+  if (garlandLevel >= 3) {
+    const left = document.createElement('div');
+    left.className = 'garland-row garland-left';
+    for (let i = 0; i < counts.vertical; i++) {
+      const led = document.createElement('div');
+      led.className = 'garland-led';
+      left.appendChild(led);
+    }
+    document.body.appendChild(left);
+
+    const right = document.createElement('div');
+    right.className = 'garland-row garland-right';
+    for (let i = 0; i < counts.vertical; i++) {
+      const led = document.createElement('div');
+      led.className = 'garland-led';
+      right.appendChild(led);
+    }
+    document.body.appendChild(right);
+  }
+}
+
+// Обробник зміни розміру вікна для адаптивних гірлянд
+window.addEventListener('resize', function() {
+  if (garlandLevel > 0) {
+    renderGarland();
+  }
+});
+
+function buyGift(price){
+  if(score<price) return;
+  score -= price; giftLevel += 1; giftMultiplier = 1.0 + giftLevel*0.1; spawnGift(); 
+  playAudio('clickSound');
+  updateScore();
+}
+
+function buyTreeUpgrade(price){
+  if(score<price) return;
+  score -= price; treeLevel += 1; treeValue = 500 * Math.pow(2,treeLevel); if(!treeInterval) startTrees(); 
+  playAudio('clickSound');
+  updateScore();
+}
+
+// Новий апгрейд "Іграшки"
+let toysLevel = 0;
+let toysBonus = {
+  economy: 0,
+  damage: 0,
+  luck: 0
+};
+
+function buyToysUpgrade(price) {
+  if (score < price) return;
+  score -= price;
+  toysLevel++;
+  
+  const bonusTypes = ['economy', 'damage', 'luck'];
+  const randomBonus = bonusTypes[Math.floor(Math.random() * bonusTypes.length)];
+  toysBonus[randomBonus] += 0.1;
+  
+  showToyBoostPopup(randomBonus);
+  spawnToys();
+  updateScore();
+}
+
+function showToyBoostPopup(bonusType) {
+  const pop = document.createElement('div');
+  pop.className = 'toy-boost-popup';
+  
+  let message = '';
+  switch(bonusType) {
+    case 'economy':
+      message = '🧸 +10% до економіки!';
+      break;
+    case 'damage':
+      message = '🧸 +10% до урону по босам!';
+      break;
+    case 'luck':
+      message = '🧸 +10% до удачі!';
+      break;
+  }
+  
+  pop.innerHTML = message;
+  document.body.appendChild(pop);
+  setTimeout(()=>pop.remove(),2000);
+}
+
+function spawnToys() {
+  const toyTypes = ['🧸', '🚗', '✈️', '🏀', '🎮', '🎲', '🎯', '🪀'];
+  
+  for (let i = 0; i < toysLevel * 2; i++) {
+    const toy = document.createElement('div');
+    toy.className = 'toy';
+    toy.innerHTML = toyTypes[Math.floor(Math.random() * toyTypes.length)];
     
-    document.querySelectorAll('#starRating i').forEach(star=>{
-      star.addEventListener('click',()=>{
-        const s=+star.dataset.s;
-        document.querySelectorAll('#starRating i').forEach((x,i)=>{
-          x.className = i < s ? 'fa-solid fa-star active' : 'fa-regular fa-star';
-        });
-        setTimeout(()=>alert('Дякуємо за вашу оцінку!'),150);
-      });
-    });
+    const gameRect = gameArea.getBoundingClientRect();
+    let x, y;
+    
+    do {
+      x = Math.random() * (window.innerWidth - 30);
+      y = Math.random() * (window.innerHeight - 30);
+    } while (
+      x > gameRect.left && 
+      x < gameRect.right && 
+      y > gameRect.top && 
+      y < gameRect.bottom
+    );
+    
+    toy.style.left = x + 'px';
+    toy.style.top = y + 'px';
+    toy.style.fontSize = (20 + Math.random() * 20) + 'px';
+    
+    document.body.appendChild(toy);
+  }
+}
 
-    /* init */
-    document.addEventListener('DOMContentLoaded', function() {
-      document.getElementById('searchInput').addEventListener('input',e=>{
-        searchStr=e.target.value.toLowerCase();
-        render();
-      });
-      
-      document.querySelectorAll('.tab').forEach(btn=>{
-        btn.addEventListener('click',()=>{
-          document.querySelector('.tab.active').classList.remove('active');
-          btn.classList.add('active');
-          currentCat=btn.dataset.cat;
-          render();
-        });
-      });
-      
-      document.querySelectorAll('#main-nav a').forEach(a=>{
-        a.addEventListener('click', toggleNav);
-      });
-      
-      const saved=JSON.parse(localStorage.getItem('kisso-cart')||'[]');
-      cart=saved;
-      document.getElementById('count').textContent=cart.reduce((s,i)=>s+i.qty,0);
-      render();
+function spawnGift(){
+  const gif = document.createElement('div'); 
+  gif.className='gift';
+  
+  gif.style.top = Math.random()*(gameArea.offsetHeight-60)+'px';
+  gif.style.left = Math.random()*(gameArea.offsetWidth-60)+'px';
+  gameArea.appendChild(gif);
+  
+  gif.onclick=()=>{
+    const rand = Math.random();
+    let boost = 1, text = '', sec = 10, icon='', chance='';
+
+    if(rand <= 0.4 && !treeUnlockedFromGift){
+      treeUnlockedFromGift = true;
+      text='🌲 Ялинка розблокована!';
+      icon='🌲';
+      chance='40 %';
+      showAchievement({icon:'🌲',title:'Ялинковий магнат',desc:'Запустив ялинковий бізнес'}, 5000);
+      renderShop();
+    }
+    else if(rand <= 0.7){
+      boost = 2; text = '×2 на 10с!';
+      icon='🎁'; chance='30 %';
+    }
+    else if(rand <= 0.9){
+      boost = 3; text = '×3 на 10с!';
+      icon='⭐'; chance='20 %';
+    }
+    else{
+      boost = 10; text = '×10 на 10с!';
+      icon='🚀'; chance='10 %';
+    }
+
+    showGiftPopup(icon,text,chance);
+    if(boost>1){
+      multiplier *= boost;
+      activeBonuses.push({text,sec});
+      renderBonusTimer();
+    }
+    gif.remove();
+    playAudio('clickSound');
+  };
+}
+
+function showGiftPopup(icon,title,chance){
+  const pop = document.createElement('div');
+  pop.className = 'gift-popup';
+  pop.innerHTML = `
+    <div class="gift-icon">${icon}</div>
+    <div class="gift-title">${title}</div>
+    <div class="gift-chance">Шанс: ${chance}</div>
+  `;
+  document.body.appendChild(pop);
+  setTimeout(()=>pop.remove(),2500);
+}
+
+function startTrees(){
+  treeInterval = setInterval(()=>{
+    const t = document.createElement('div'); t.className='tree';
+    t.style.top = Math.random()*(gameArea.offsetHeight-80)+'px';
+    t.style.left = Math.random()*(gameArea.offsetWidth-80)+'px';
+    gameArea.appendChild(t);
+    t.addEventListener('click',()=>{
+      score += Math.floor(treeValue * getTotalMultiplier());
+      updateScore(); t.classList.add('burst'); setTimeout(()=>t.remove(),400);
+      playAudio('clickSound');
     });
-  </script>
+    
+    setTimeout(()=>{
+      if (graphicsLevel === 'high' && t.parentNode) {
+        t.classList.add('fade-out');
+        setTimeout(()=>{
+          if (t.parentNode) t.remove();
+        }, 500);
+      } else if (t.parentNode) {
+        t.remove();
+      }
+    },4000);
+  },2000);
+}
+
+function renderBonusTimer(){
+  if (!bonusTimer) return;
+  if(activeBonuses.length){
+    bonusTimer.innerHTML = activeBonuses.map(b=>`${b.text} (${b.sec}с)`).join('<br>');
+    bonusTimer.classList.add('show');
+  }else{
+    bonusTimer.classList.remove('show');
+  }
+}
+setInterval(()=>{
+  activeBonuses = activeBonuses.map(b=>{b.sec--; return b}).filter(b=>b.sec>0);
+  if(activeBonuses.length===0) multiplier = 1;
+  renderBonusTimer();
+},1000);
+
+function startDeers(){
+  if (deerInterval) return;
+  
+  deerInterval = setInterval(()=>{
+    const d = document.createElement('div'); d.className='deer';
+    d.style.top = Math.random()*(gameArea.offsetHeight-80)+'px';
+    d.style.left = Math.random()*(gameArea.offsetWidth-80)+'px';
+    gameArea.appendChild(d);
+    d.addEventListener('click',()=>{
+      score += Math.floor(deerValue * getTotalMultiplier());
+      updateScore(); d.classList.add('burst'); setTimeout(()=>d.remove(),400);
+      playAudio('clickSound');
+    });
+    
+    setTimeout(()=>{
+      if (graphicsLevel === 'high' && d.parentNode) {
+        d.classList.add('fade-out');
+        setTimeout(()=>{
+          if (d.parentNode) d.remove();
+        }, 500);
+      } else if (d.parentNode) {
+        d.remove();
+      }
+    },4000);
+  },1500);
+}
+
+function startBombs(){
+  if(bombInterval) return;
+  bombInterval = setInterval(()=>{
+    const b = document.createElement('div'); b.className='bomb';
+    b.style.top  = Math.random()*(gameArea.offsetHeight-60)+'px';
+    b.style.left = Math.random()*(gameArea.offsetWidth-60)+'px';
+    gameArea.appendChild(b);
+    b.addEventListener('click',()=>{
+      changeHP(-1);
+      b.classList.add('burst');
+      setTimeout(()=>b.remove(),400);
+      playAudio('clickSound');
+    });
+    
+    setTimeout(()=>{
+      if (graphicsLevel === 'high' && b.parentNode) {
+        b.classList.add('fade-out');
+        setTimeout(()=>{
+          if (b.parentNode) b.remove();
+        }, 500);
+      } else if (b.parentNode) {
+        b.remove();
+      }
+    },4000);
+  },2000);
+}
+
+/* ---------- BOSSES ---------- */
+function curBoss(){ return BOSS_DATA[bossId]; }
+
+function checkBossCall(){
+  if(bossActive) return;
+  if(score >= curBoss().call) callBoss();
+}
+
+function callBoss(){
+  if(bossActive) return;
+  bossActive  = true;
+  const b     = curBoss();
+  bossHPmax   = b.hp;
+  bossHP      = bossHPmax;
+  bossTimer   = 60;
+
+  if (bossPanel) bossPanel.classList.add('show');
+  renderBossHP();
+
+  const s = document.createElement('div');
+  s.id  = 'bossSprite';
+  s.innerHTML = b.emoji;
+  s.style.cssText = `
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;font-size:100px;cursor:pointer;
+    animation:bossAppear .6s ease, bossFloat 1s infinite alternate .6s;user-select:none;
+  `;
+  gameArea.appendChild(s);
+  s.addEventListener('click', hitBoss);
+  
+  stopAudio('bgMusic');
+  playAudio('bossMusic');
+
+  if (bossInterval) clearInterval(bossInterval);
+  bossInterval = setInterval(() => {
+    if (!bossActive) return clearInterval(bossInterval);
+    bossTimer--;
+    if (bossTimerEl) bossTimerEl.textContent = bossTimer;
+    if (bossTimer <= 0) defeatBoss(false);
+  }, 1000);
+}
+
+function hitBoss(){
+  if(!bossActive) return;
+  const damageWithBonus = bossClickDamage * (1 + toysBonus.damage);
+  bossHP -= damageWithBonus;
+  renderBossHP();
+  if(bossHP<=0) defeatBoss(true);
+  playAudio('clickSound');
+}
+
+function renderBossHP(){
+  const b = curBoss();
+  if (bossHPEl) bossHPEl.textContent   = Math.max(0,bossHP);
+  if (bossHPmaxEl) bossHPmaxEl.textContent= bossHPmax;
+  if (bossHPfill) bossHPfill.style.width = Math.max(0,(bossHP/bossHPmax)*100)+'%';
+  const bossPanelDiv = document.querySelector('#bossPanel > div');
+  if (bossPanelDiv) bossPanelDiv.innerHTML = `${b.emoji} ${b.name} <span id="bossTimer">${bossTimer}</span>с`;
+}
+
+function defeatBoss(win){
+  bossActive = false;
+  clearInterval(bossInterval);
+  if (bossPanel) bossPanel.classList.remove('show');
+  const s = document.getElementById('bossSprite');
+  if(s){ if(win){ s.style.animation = 'bossDefeat 1s forwards'; setTimeout(()=>s.remove(),1000);} else s.remove();}
+  
+  stopAudio('bossMusic');
+  playAudio('bgMusic');
+
+  if(win){
+    bossWins++;
+    perClick = Math.floor(perClick * 1.5);
+    tenXTimer = 10;
+    multiplier *= 10;
+    if (bossTab) bossTab.classList.add('show');
+    if(bossId < BOSS_DATA.length-1){ bossId++; }
+    if(bossHpLevel > 0) changeHP(+1);
+    score += curBoss().reward;
+    bossKills[bossId-1]++;
+    checkAchievements();
+  }else{
+    changeHP(-1);
+  }
+  updateScore();
+}
+
+function showGameOverScreen() {
+  stopAllAudio();
+  
+  if (!gameOverSoundPlayed) {
+    playAudioOnce('gameOverSound');
+  }
+  
+  if (statMaxScore) statMaxScore.textContent = maxScore.toLocaleString();
+  if (statBossesDefeated) statBossesDefeated.textContent = bossWins;
+  if (statAchievements) statAchievements.textContent = unlockedAchievements.size;
+  if (statUpgrades) statUpgrades.textContent = totalUpgrades;
+  if (statPlayTime) statPlayTime.textContent = minInGame() + ' хв';
+  if (statDeerLevel) statDeerLevel.textContent = deerLevel;
+  if (statTreeLevel) statTreeLevel.textContent = treeLevel;
+  if (statGarlandLevel) statGarlandLevel.textContent = garlandLevel;
+  if (statToysLevel) statToysLevel.textContent = toysLevel;
+  if (statTotalMultiplier) statTotalMultiplier.textContent = getTotalMultiplier().toFixed(1) + 'x';
+  
+  if (gameOverModal) gameOverModal.classList.add('show');
+}
+
+function resetAllProgress(){
+  gameOverSoundPlayed = false;
+  
+  if(bossActive){
+    bossActive = false;
+    clearInterval(bossInterval);
+    if (bossPanel) bossPanel.classList.remove('show');
+    const s = document.getElementById('bossSprite');
+    if(s) s.remove();
+  }
+
+  score = 0; perClick = 1; perSecond = 0; deerValue = 5; deerLevel = 0; globalBonus = 0;
+  giftMultiplier = 1; giftLevel = 0; multiplier = 1; garlandBonus = 0; tenXTimer = 0;
+  window.autoLevel = 0; window.multiLevel = 0; window.deerLevel = 0;
+  bossDmgLevel = 0; bossHpLevel = 0; playerLives = 1; bossClickDamage = 1;
+  bossId = 0; activeBonuses = []; treeLevel = 0; treeValue = 500; treeUnlockedFromGift = false;
+  bossKills = [0,0,0,0,0]; garlandLevel = 0;
+  toysLevel = 0; toysBonus = { economy: 0, damage: 0, luck: 0 };
+  maxScore = 0;
+  
+  if(treeInterval){ clearInterval(treeInterval); treeInterval = null; }
+  if(bombInterval){ clearInterval(bombInterval); bombInterval = null; }
+  if(deerInterval){ clearInterval(deerInterval); deerInterval = null; }
+  
+  document.querySelectorAll('.garland-row').forEach(el=>el.remove());
+  document.querySelectorAll('.toy').forEach(el=>el.remove());
+  
+  sessionStart = Date.now();
+  
+  stopAllAudio();
+  playAudio('bgMusic');
+  
+  updateScore();
+}
+
+/* ---------- BOSS UPGRADES ---------- */
+function renderBossUpgrades(){
+  if (!bossUpgrades) return;
+  bossUpgrades.innerHTML='';
+  const dDiv = document.createElement('div');
+  dDiv.className = 'upgrade';
+  const dPrice = 100 * Math.pow(10,bossDmgLevel);
+  const nextDmg = Math.pow(5,bossDmgLevel+1);
+  dDiv.innerHTML = `<h3>⚔️ Урон (рів.${bossDmgLevel+1})</h3><p>×${nextDmg} шкоди по босу</p><div class="price">${dPrice} балів</div>`;
+  dDiv.onclick=()=>{ if(score>=dPrice){score-=dPrice; bossDmgLevel++; bossClickDamage = Math.pow(5,bossDmgLevel); updateScore(); renderBossUpgrades(); playAudio('clickSound');} };
+  bossUpgrades.appendChild(dDiv);
+
+  if(bossHpLevel<3){
+    const hDiv = document.createElement('div');
+    hDiv.className = 'upgrade';
+    const hPrice = 200 * Math.pow(5,bossHpLevel);
+    hDiv.innerHTML = `<h3>❤️ ХП (рів.${bossHpLevel+1})</h3><p>+1 життя (макс 3)</p><div class="price">${hPrice} балів</div>`;
+    hDiv.onclick=()=>{ if(score>=hPrice){score-=hPrice; bossHpLevel++; playerLives=bossHpLevel; changeHP(+1); updateScore(); renderBossUpgrades(); playAudio('clickSound');} };
+    bossUpgrades.appendChild(hDiv);
+  }
+}
+
+/* ---------- BOSS TAB ---------- */
+if (bossTab) {
+  bossTab.addEventListener('click',()=>{ 
+    if (bossMenu) {
+      bossMenu.classList.remove('hide'); 
+      bossMenu.classList.add('show'); 
+      renderBossUpgrades();
+    }
+  });
+}
+
+if (document.getElementById('closeBossMenuBtn')) {
+  document.getElementById('closeBossMenuBtn').addEventListener('click',()=>{ 
+    if (bossMenu) {
+      bossMenu.classList.add('hide'); 
+      setTimeout(()=>bossMenu.classList.remove('show'),400); 
+    }
+  });
+}
+
+if (document.getElementById('callSantaBtn')) {
+  document.getElementById('callSantaBtn').addEventListener('click',()=>{ 
+    if (bossMenu) {
+      bossMenu.classList.add('hide'); 
+      setTimeout(()=>bossMenu.classList.remove('show'),400); 
+    }
+    callBoss(); 
+  });
+}
+
+/* ---------- ЩОСЕКУНДНА ПЕРЕВІРКА СМЕРТІ ---------- */
+setInterval(()=>{
+  if(playerLives <= 0) {
+    showGameOverScreen();
+  }
+}, 1000);
+
+/* ---------- СТАРТ: показуємо 1 HP одразу ---------- */
+showHPBar();
+setInterval(checkAchievements, 1000);
+
+// ========== ІНІЦІАЛІЗАЦІЯ ПІСЛЯ ЗАВАНТАЖЕННЯ СТОРІНКИ ==========
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('DOM завантажено, ініціалізація меню...');
+  initializeMenuHandlers();
+  
+  updateAudioVolumes();
+  
+
+  
+      }
+    );
+  ;
+
+</script>
 </body>
 </html>
